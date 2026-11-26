@@ -6,6 +6,7 @@ import {
   Flame, Award, CheckCircle, XCircle, Lock, Download, Heart, Brain, Dna, Activity, ArrowRight
 } from "lucide-react";
 import { Disease } from "../../data";
+import { renderHighlightedText } from "../../utils/search";
 
 export function BabyZebraBadge({
   size = 24,
@@ -869,7 +870,22 @@ export function Accordion({ items }: { items: { title: string; content: React.Re
   );
 }
 
-export function DiseaseCard({ disease, onClick }: { disease: Disease; onClick: () => void }) {
+export function DiseaseCard({
+  disease,
+  onClick,
+  matchDetail,
+  searchQuery,
+}: {
+  disease: Disease;
+  onClick: () => void;
+  matchDetail?: {
+    fieldLabel?: string;
+    termLabel?: string;
+    field?: string;
+    matchedText?: string;
+  } | null;
+  searchQuery?: string;
+}) {
   const categoryLabel = disease.category || (Array.isArray(disease.categoryBadges) && disease.categoryBadges[0]) || "Rare Condition";
   const researchStatus = (disease as any).researchStatus;
 
@@ -926,14 +942,26 @@ export function DiseaseCard({ disease, onClick }: { disease: Disease; onClick: (
           )}
         </div>
 
-        {/* Disease Title */}
+        {/* Matching Term / Alternative Name Badge (When match is not exact official name) */}
+        {matchDetail && matchDetail.field !== "official_name" && (
+          <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#EDF6FC] border border-[#BCE0F5] px-2.5 py-1 text-xs text-[#112250]">
+            <span className="font-heading font-bold text-[10px] uppercase tracking-wider bg-[#112250] text-white px-1.5 py-0.5 rounded-md">
+              {matchDetail.fieldLabel || "Matched"}
+            </span>
+            <span className="font-medium text-xs text-[#1C376F] truncate max-w-[220px]">
+              &ldquo;{matchDetail.termLabel || matchDetail.matchedText}&rdquo;
+            </span>
+          </div>
+        )}
+
+        {/* Disease Title with Matching Highlights */}
         <h3 className="font-heading text-lg sm:text-xl font-black text-[#112250] group-hover:text-[#1C376F] transition-colors leading-snug line-clamp-2 mb-2.5">
-          {disease.name}
+          {searchQuery ? renderHighlightedText(disease.name, searchQuery) : disease.name}
         </h3>
 
         {/* Short Description */}
         <p className="font-sans text-xs sm:text-sm text-[#3B507D] font-normal leading-relaxed line-clamp-3 mb-5">
-          {shortDescription}
+          {searchQuery ? renderHighlightedText(shortDescription, searchQuery) : shortDescription}
         </p>
       </div>
 

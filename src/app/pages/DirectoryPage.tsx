@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   DISEASES,
@@ -7,6 +7,7 @@ import {
   fetchDiseasesFromAPI,
   type Disease,
 } from "../data";
+import { useDiseaseSearch } from "../utils/search";
 
 import {
   ZebraEmptyState,
@@ -47,7 +48,7 @@ const SEARCH_SUGGESTIONS = [
 ];
 
 export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
-  const [query, setQuery] = useState(() => {
+  const initialSavedQuery = useMemo(() => {
     if (typeof window !== "undefined") {
       const saved = sessionStorage.getItem("rb_search_query");
       if (saved) {
@@ -56,7 +57,8 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
       }
     }
     return "";
-  });
+  }, []);
+
   const [cat, setCat] = useState("All");
   const [status, setStatus] = useState("All Status");
   const [diseases, setDiseases] = useState<Disease[]>(DISEASES);
@@ -65,25 +67,34 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
 
   const itemsPerPage = 6;
 
+  const searchOptions = useMemo(
+    () => ({
+      category: cat === "All" ? undefined : cat,
+      status: status === "All Status" ? undefined : status,
+    }),
+    [cat, status]
+  );
+
+  const {
+    query,
+    setQuery,
+    results: searchResults,
+    isSearching,
+  } = useDiseaseSearch(diseases, initialSavedQuery, searchOptions);
+
   useEffect(() => {
     let cancelled = false;
 
     async function loadDiseases() {
       setLoading(true);
       try {
-        const apiDiseases = await fetchDiseasesFromAPI(
-          query,
-          cat === "All" ? undefined : cat
-        );
+        const apiDiseases = await fetchDiseasesFromAPI();
 
-        if (!cancelled) {
+        if (!cancelled && Array.isArray(apiDiseases) && apiDiseases.length > 0) {
           setDiseases(apiDiseases as typeof DISEASES);
         }
       } catch (error) {
         console.error("Failed to load diseases:", error);
-        if (!cancelled) {
-          setDiseases(DISEASES);
-        }
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -96,7 +107,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
     return () => {
       cancelled = true;
     };
-  }, [query, cat]);
+  }, []);
 
   function matchesCategory(d: any, category: string): boolean {
     if (category === "All") return true;
@@ -116,31 +127,10 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
     return false;
   }
 
-  const filtered = diseases.filter((d) => {
-    const q = query.trim().toLowerCase();
-
-    const matchQ =
-      !q ||
-      String(d.name || "").toLowerCase().includes(q) ||
-      String(d.category || "").toLowerCase().includes(q) ||
-      (Boolean(d.shortDesc) && String(d.shortDesc).toLowerCase().includes(q)) ||
-      (Boolean((d as any).orphaCode) && String((d as any).orphaCode).toLowerCase().includes(q)) ||
-      (Boolean((d as any).diseaseNumber) && String((d as any).diseaseNumber).toLowerCase().includes(q)) ||
-      (Boolean((d as any).omimNumber) && String((d as any).omimNumber).toLowerCase().includes(q)) ||
-      (Array.isArray((d as any).synonyms) && (d as any).synonyms.some((s: string) => String(s).toLowerCase().includes(q)));
-
-    const matchC = matchesCategory(d, cat);
-
-    const matchS =
-      status === "All Status" || (d as any).researchStatus === status;
-
-    return matchQ && matchC && matchS;
-  });
-
-  const totalPages = Math.ceil(filtered.length / itemsPerPage);
+  const totalPages = Math.ceil(searchResults.length / itemsPerPage);
   const safeCurrentPage = Math.min(currentPage, Math.max(totalPages, 1));
   const startIndex = (safeCurrentPage - 1) * itemsPerPage;
-  const currentItems = filtered.slice(startIndex, startIndex + itemsPerPage);
+  const currentItems = searchResults.slice(startIndex, startIndex + itemsPerPage);
 
   useEffect(() => {
     setCurrentPage(1);
@@ -287,9 +277,14 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
         </div>
 
         {/* Results Counter */}
-        <div className="mb-6 flex items-center justify-between px-1">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-2 px-1">
           <p className="font-sans text-sm font-bold text-[#3B507D]">
-            Showing <strong className="text-[#112250] font-black">{filtered.length}</strong> rare diseases in catalog
+            Showing <strong className="text-[#112250] font-black">{searchResults.length}</strong> rare {searchResults.length === 1 ? "condition" : "conditions"} in catalog
+            {query.trim() && (
+              <span className="ml-1 text-xs font-normal text-[#3B507D]/80">
+                matching &ldquo;<span className="text-[#112250] font-bold">{query.trim()}</span>&rdquo;
+              </span>
+            )}
           </p>
         </div>
 
@@ -310,17 +305,19 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
             animate="visible"
             className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {currentItems.map((disease) => (
+            {currentItems.map((result) => (
               <motion.div
-                key={disease.id}
+                key={result.disease.id}
                 variants={fadeUpVariants}
                 whileHover={{ y: -6, scale: 1.01 }}
                 whileTap={{ scale: 0.98 }}
                 className="h-full rounded-2xl transition-all"
               >
                 <DiseaseCard
-                  disease={disease}
-                  onClick={() => onDisease(disease.id)}
+                  disease={result.disease}
+                  onClick={() => onDisease(result.disease.id)}
+                  matchDetail={query.trim() ? result.bestMatch : null}
+                  searchQuery={query}
                 />
               </motion.div>
             ))}

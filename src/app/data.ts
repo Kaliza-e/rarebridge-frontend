@@ -647,6 +647,83 @@ const FALLBACK_DISEASES = [
         why: "Dr. Jeffrey D. Rothstein"
       }
     ]
+  },
+  {
+    id: "epidermolysis-bullosa",
+    diseaseNumber: "8",
+    name: "Epidermolysis Bullosa",
+    category: "Dermatological · Genetic",
+    categoryBadges: ["Dermatological", "Genetic"],
+    icon: Shield,
+    color: "navy",
+    shortDesc: "A group of rare inherited disorders characterized by extremely fragile skin that blisters and tears from minimal friction or trauma, often called Butterfly Skin Disease.",
+    researchStatus: "Active Research",
+    inheritance: "Autosomal Dominant / Recessive",
+    ageAppearance: "Infancy to early childhood",
+    severity: "Severe to Life-Threatening",
+    symptoms: ["Fragile blistering skin", "Painful blisters from friction", "Erosions and chronic wounds", "Nail dystrophy", "Mitten deformities", "Esophageal strictures"],
+    overview: {
+      simple: "Epidermolysis bullosa (EB) causes the skin to be as delicate as a butterfly's wings. Even gentle touch, friction, or heat can cause painful blisters and open wounds.",
+      medical: "EB comprises inherited mechanobullous disorders caused by pathogenic variants in anchoring proteins (COL7A1, KRT5, KRT14, LAMA3, LAMB3, LAMC2)."
+    },
+    causes: {
+      genetic: "Mutations in genes encoding structural anchoring fibrils and keratins including COL7A1, KRT5, KRT14, and laminin-332.",
+      environmental: "Mechanical friction and heat induce blister formation; no environmental cause.",
+      unknown: "Phenotypic variability remains under study."
+    },
+    types: [
+      { stage: "Variable", type: "Epidermolysis Bullosa Simplex (EBS)", symptoms: ["Intraepidermal blistering"], severity: "Mild to Moderate" },
+      { stage: "Infancy", type: "Junctional Epidermolysis Bullosa (JEB)", symptoms: ["Lamina lucida blistering", "Respiratory involvement"], severity: "Severe" },
+      { stage: "Childhood to adult", type: "Dystrophic Epidermolysis Bullosa (DEB)", symptoms: ["Sub-lamina densa blistering", "Severe scarring", "Mitten hands"], severity: "Severe" }
+    ]
+  },
+  {
+    id: "pompe-disease",
+    diseaseNumber: "9",
+    name: "Pompe Disease",
+    category: "Metabolic · Neuromuscular",
+    categoryBadges: ["Metabolic", "Neuromuscular"],
+    icon: Heart,
+    color: "navy",
+    shortDesc: "A rare inherited lysosomal storage disorder caused by deficiency of acid alpha-glucosidase (GAA), leading to glycogen accumulation in cardiac and skeletal muscles.",
+    researchStatus: "Active Research",
+    inheritance: "Autosomal Recessive",
+    ageAppearance: "Infancy to adulthood",
+    severity: "Severe to Moderate",
+    symptoms: ["Muscle weakness", "Floppy baby (infantile hypotonia)", "Cardiomegaly", "Respiratory insufficiency"],
+    overview: {
+      simple: "Pompe disease prevents the body from breaking down complex sugars (glycogen), leading to severe muscle and heart weakness.",
+      medical: "Autosomal recessive glycogen storage disease type II caused by mutations in the GAA gene on chromosome 17q25.2."
+    },
+    causes: {
+      genetic: "Mutations in the GAA gene causing deficient acid alpha-glucosidase enzyme activity.",
+      environmental: "None.",
+      unknown: "Modifiers affecting variable onset timing."
+    }
+  },
+  {
+    id: "mps-i",
+    diseaseNumber: "10",
+    name: "Mucopolysaccharidosis Type I",
+    category: "Metabolic · Lysosomal",
+    categoryBadges: ["Metabolic", "Lysosomal"],
+    icon: Dna,
+    color: "navy",
+    shortDesc: "A rare genetic lysosomal storage condition caused by deficient alpha-L-iduronidase (IDUA) enzyme, historically including Hurler and Scheie syndromes.",
+    researchStatus: "Active Research",
+    inheritance: "Autosomal Recessive",
+    ageAppearance: "Infancy to childhood",
+    severity: "Severe to Attenuated",
+    symptoms: ["Coarse facial features", "Joint stiffness", "Corneal clouding", "Hepatosplenomegaly"],
+    overview: {
+      simple: "MPS I is caused by a missing enzyme needed to break down long sugar molecules called glycosaminoglycans (GAGs).",
+      medical: "Autosomal recessive condition resulting from pathogenic variants in IDUA (4p16.3)."
+    },
+    causes: {
+      genetic: "Mutations in the IDUA gene causing deficient alpha-L-iduronidase enzyme activity.",
+      environmental: "None.",
+      unknown: "Residual enzyme activity dictates Hurler vs Hurler-Scheie vs Scheie severity."
+    }
   }
 ];
 

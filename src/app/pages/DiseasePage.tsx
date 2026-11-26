@@ -11,6 +11,7 @@ import { generateDiseasePDF } from "../utils/pdf-generator";
 import { LinkifiedText, RichTextRunsRenderer } from "../utils/link-helper";
 import { getBlocks } from "../utils/rbm";
 import { BlocksRenderer } from "../components/rbm";
+import { DiseaseSearchIndex } from "../utils/search";
 import {
   Search,
   X,
@@ -407,19 +408,15 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
     return Array.from(cats);
   }, [allDiseases]);
 
+  const bookSearchIndex = useMemo(() => new DiseaseSearchIndex(allDiseases), [allDiseases]);
+
   const filteredBookDiseases = useMemo(() => {
-    return allDiseases.filter((d: any) => {
-      const q = bookSearchQuery.trim().toLowerCase();
-      const matchesSearch =
-        !q ||
-        (d.name && d.name.toLowerCase().includes(q)) ||
-        (d.abbreviation && d.abbreviation.toLowerCase().includes(q)) ||
-        (d.category && d.category.toLowerCase().includes(q));
-      const matchesCat =
-        bookSelectedCat === "All" || d.category === bookSelectedCat;
-      return matchesSearch && matchesCat;
+    const q = bookSearchQuery.trim();
+    const results = bookSearchIndex.search(q, {
+      category: bookSelectedCat === "All" ? undefined : bookSelectedCat,
     });
-  }, [allDiseases, bookSearchQuery, bookSelectedCat]);
+    return results.map((r) => r.disease);
+  }, [bookSearchIndex, bookSearchQuery, bookSelectedCat]);
 
   const handleSelectDisease = (targetId: string) => {
     if (onSelectDisease) {

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { apiService } from "../services/api.service";
 import {
@@ -6,6 +6,7 @@ import {
   fetchDiseasesFromAPI,
   type Disease,
 } from "../data";
+import { DiseaseSearchIndex, renderHighlightedText } from "../utils/search";
 
 import {
   DiseaseCard,
@@ -32,6 +33,7 @@ import {
   ShieldCheck,
   Heart,
   Activity,
+  Dna,
 } from "lucide-react";
 
 interface HomePageProps {
@@ -91,6 +93,28 @@ export const HomePage = ({ onNav, onDisease }: HomePageProps) => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isAutoPlaying, setIsAutoPlaying] = useState(true);
   const [searchQuery, setSearchQuery] = useState("");
+  const [isSearchFocused, setIsSearchFocused] = useState(false);
+  const searchContainerRef = useRef<HTMLDivElement>(null);
+
+  // Search Index for live intelligent disease search
+  const searchIndex = useMemo(() => new DiseaseSearchIndex(diseases), [diseases]);
+
+  const liveSearchResults = useMemo(() => {
+    const q = searchQuery.trim();
+    if (!q || q.length < 2) return [];
+    return searchIndex.search(q, { limit: 5 });
+  }, [searchIndex, searchQuery]);
+
+  // Close search dropdown on click outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchContainerRef.current && !searchContainerRef.current.contains(e.target as Node)) {
+        setIsSearchFocused(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   useEffect(() => {
     let isMounted = true;
@@ -204,7 +228,7 @@ export const HomePage = ({ onNav, onDisease }: HomePageProps) => {
           </AnimatePresence>
 
           {/* Central Sleek Search Bar (Tour signature search architecture) */}
-          <div className="w-full max-w-xl mx-auto pt-6 sm:pt-7">
+          <div ref={searchContainerRef} className="w-full max-w-xl mx-auto pt-6 sm:pt-7 relative">
             <form
               onSubmit={handleSearchSubmit}
               className="group relative flex items-center rounded-full bg-white border-2 border-white/40 shadow-2xl p-1.5 sm:p-2 backdrop-blur-xl transition-all duration-300 hover:border-white/70 focus-within:border-white focus-within:shadow-[0_12px_36px_rgba(0,0,0,0.35)]"
@@ -215,7 +239,16 @@ export const HomePage = ({ onNav, onDisease }: HomePageProps) => {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setIsSearchFocused(true);
+                }}
+                onFocus={() => setIsSearchFocused(true)}
+                onKeyDown={(e) => {
+                  if (e.key === "Escape") {
+                    setIsSearchFocused(false);
+                  }
+                }}
                 placeholder="Search 7,000+ conditions, genes, symptoms, or specialists..."
                 aria-label="Search conditions"
                 autoComplete="off"
@@ -231,6 +264,119 @@ export const HomePage = ({ onNav, onDisease }: HomePageProps) => {
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
             </form>
+
+            {/* Live Search Autocomplete Dropdown */}
+            <AnimatePresence>
+              {isSearchFocused && searchQuery.trim().length >= 2 && (
+                <motion.div
+                  initial={{ opacity: 0, y: 8, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                  transition={{ duration: 0.15 }}
+                  className="absolute left-0 right-0 top-full mt-2.5 z-50 rounded-2xl bg-white border border-[#112250]/15 shadow-2xl overflow-hidden text-left"
+                >
+                  {liveSearchResults.length > 0 ? (
+                    <div>
+                      <div className="px-4 py-2.5 bg-[#F7FBFE] border-b border-[#112250]/10 flex items-center justify-between text-xs font-heading font-bold text-[#3B507D]">
+                        <span>Matching Conditions ({liveSearchResults.length})</span>
+                        <span className="text-[10px] text-[#3B507D]/70 uppercase tracking-wider">
+                          Intelligent Search
+                        </span>
+                      </div>
+                      <div className="divide-y divide-[#112250]/5 max-h-[320px] overflow-y-auto">
+                        {liveSearchResults.map((result) => {
+                          const categoryLabel =
+                            result.disease.category ||
+                            (Array.isArray(result.disease.categoryBadges) &&
+                              result.disease.categoryBadges[0]) ||
+                            "Rare Condition";
+                          const isSpecialMatch =
+                            result.bestMatch && result.bestMatch.field !== "official_name";
+
+                          return (
+                            <div
+                              key={result.disease.id}
+                              role="button"
+                              tabIndex={0}
+                              onClick={() => {
+                                setIsSearchFocused(false);
+                                onDisease(result.disease.id);
+                              }}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  setIsSearchFocused(false);
+                                  onDisease(result.disease.id);
+                                }
+                              }}
+                              className="group px-4 py-3 hover:bg-[#EDF6FC] transition-colors cursor-pointer flex items-center justify-between gap-3 text-left"
+                            >
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-2 mb-1">
+                                  <span className="font-heading font-bold text-sm text-[#112250] group-hover:text-[#1C376F] transition-colors truncate">
+                                    {renderHighlightedText(result.disease.name, searchQuery)}
+                                  </span>
+                                  <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-[#D6EAF5] px-2 py-0.5 text-[10px] font-bold text-[#112250]">
+                                    <Dna className="h-2.5 w-2.5" />
+                                    <span>{categoryLabel}</span>
+                                  </span>
+                                </div>
+                                {isSpecialMatch && (
+                                  <div className="flex items-center gap-1.5 text-xs text-[#3B507D]">
+                                    <span className="font-heading font-bold text-[10px] uppercase tracking-wider bg-[#112250] text-white px-1.5 py-0.2 rounded-md">
+                                      {result.bestMatch.fieldLabel}
+                                    </span>
+                                    <span className="truncate max-w-[280px]">
+                                      &ldquo;{result.bestMatch.termLabel || result.bestMatch.matchedText}&rdquo;
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+                              <span className="shrink-0 h-7 w-7 rounded-full bg-[#F5F4F0] group-hover:bg-[#112250] group-hover:text-white flex items-center justify-center text-[#112250] transition-colors">
+                                <ArrowRight className="h-3.5 w-3.5" />
+                              </span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                      <div className="px-4 py-2.5 bg-[#FAF9F5] border-t border-[#112250]/10 text-center">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            setIsSearchFocused(false);
+                            handleSearchSubmit(e);
+                          }}
+                          className="text-xs font-heading font-bold text-[#112250] hover:text-[#1C376F] inline-flex items-center gap-1 transition-colors cursor-pointer"
+                        >
+                          <span>Explore all results in Directory</span>
+                          <ArrowRight className="h-3 w-3" />
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="p-6 text-center">
+                      <p className="text-xs sm:text-sm font-semibold text-[#112250]">
+                        No exact or synonym matches found for &ldquo;{searchQuery.trim()}&rdquo;
+                      </p>
+                      <p className="text-xs text-[#3B507D] mt-1">
+                        Try common names, acronyms (e.g. EB, ALD), or symptoms (e.g. fragile skin).
+                      </p>
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          setIsSearchFocused(false);
+                          handleSearchSubmit(e);
+                        }}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#112250] px-4 py-1.5 text-xs font-bold text-white hover:bg-[#1e3a7a] transition-colors cursor-pointer"
+                      >
+                        <span>Search full directory</span>
+                        <ArrowRight className="h-3 w-3" />
+                      </button>
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* Quick Action Shortcut Pills */}
             <div className="pt-4 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">

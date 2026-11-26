@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   MapPin,
@@ -447,8 +448,9 @@ export default function SpecialistsPage() {
 
       {/* ================= SPECIALIST DETAILS MODAL ================= */}
       <AnimatePresence>
-        {selectedSpecialist && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto">
+        {selectedSpecialist && typeof document !== "undefined" &&
+          createPortal(
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto">
             <motion.div
               variants={overlayBackdropVariants}
               initial="hidden"
@@ -632,8 +634,9 @@ export default function SpecialistsPage() {
                 );
               })()}
             </motion.div>
-          </div>
-        )}
+            </div>,
+            document.body
+          )}
       </AnimatePresence>
     </div>
   );

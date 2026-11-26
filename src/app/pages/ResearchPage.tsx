@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { DISEASES, fetchDiseasesFromAPI, type Disease } from "../data";
 
@@ -337,8 +338,9 @@ export default function ResearchPage() {
 
       {/* ================= RESEARCH DETAIL MODAL ================= */}
       <AnimatePresence>
-        {selectedResearch && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto">
+        {selectedResearch && typeof document !== "undefined" &&
+          createPortal(
+            <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 md:p-8 overflow-y-auto">
             <motion.div
               variants={overlayBackdropVariants}
               initial="hidden"
@@ -410,8 +412,9 @@ export default function ResearchPage() {
                 </button>
               </div>
             </motion.div>
-          </div>
-        )}
+            </div>,
+            document.body
+          )}
       </AnimatePresence>
     </div>
   );
