@@ -23,9 +23,9 @@
   --font-weight-medium: 500;
   --font-weight-normal: 400;
   --ring: #BCE0F5;
-  --rb-font-body: "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --rb-font-display: "Fredoka", "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --rb-font-heading: "Fredoka", "Nunito Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --rb-font-body: "Afacad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --rb-font-display: "Afacad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --rb-font-heading: "Afacad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --chart-1: #112250;
   --chart-2: #3b507d;
   --chart-3: #10b981;
@@ -492,14 +492,14 @@
   label {
     font-family: var(--rb-font-body);
     font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
+    font-weight: 500;
     line-height: 1.5;
   }
 
   button {
     font-family: var(--rb-font-body);
     font-size: var(--text-base);
-    font-weight: var(--font-weight-medium);
+    font-weight: 600;
     line-height: 1.5;
   }
 
