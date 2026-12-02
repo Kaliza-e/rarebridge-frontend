@@ -85,26 +85,25 @@ export default function Navbar({
     setMenuOpen(false);
   };
 
-  const renderBrand = () => (
-    <button
-      type="button"
-      onClick={() => handleNavigation("home")}
-      aria-label="RareBridge Home"
-      className="flex shrink-0 items-center gap-3 rounded-full text-left cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112250]"
-    >
-      <span className="flex h-11 w-11 sm:h-[52px] sm:w-[52px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E8F2FA] ring-2 ring-[#112250]">
-        <img
-          src="/logo-icon.png"
-          alt=""
-          className="h-full w-full object-cover"
-        />
-      </span>
-      <span className="text-[20px] sm:text-[24px] font-bold tracking-tight text-[#112250]">
-        RareBridge
-      </span>
-    </button>
-  );
+ 
+const renderBrand = () => (
+  <button
+    type="button"
+    onClick={() => handleNavigation("home")}
+    aria-label="RareBridge Home"
+    className="flex shrink-0 items-center gap-3 rounded-full text-left cursor-pointer select-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112250]"
+  >
+    <img
+      src="/logo-icon.png"
+      alt="RareBridge logo"
+      className="h-11 w-auto sm:h-[52px] shrink-0 object-contain"
+    />
 
+    <span className="text-[20px] sm:text-[24px] font-bold tracking-tight text-[#112250]">
+      RareBridge
+    </span>
+  </button>
+);
   const renderDesktopLink = (link: string) => {
     const view = NAV_MAP[link] ?? "home";
     const isActive = activeView === view;
