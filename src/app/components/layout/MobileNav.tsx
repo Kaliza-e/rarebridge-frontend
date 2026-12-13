@@ -12,7 +12,7 @@ export default function MobileNav({ onNav, activeView }: { onNav: (v: string) =>
   return (
     <nav
       aria-label="Mobile bottom navigation"
-      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#BCE0F5] bg-white/95 shadow-[0_-8px_24px_rgba(17,34,80,0.06)] backdrop-blur-xl md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-50 border-t border-[#D9E4F2] bg-white shadow-[0_-6px_20px_rgba(17,34,80,0.06)] md:hidden"
     >
       <div className="flex">
         {tabs.map(t => (

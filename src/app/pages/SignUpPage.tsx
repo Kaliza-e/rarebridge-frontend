@@ -47,31 +47,28 @@ export default function SignUpPage({ onNav }: SignUpPageProps) {
             <ArrowLeft className="h-4 w-4" /> Back to RareBridge Home
           </button>
 
-          <div className="relative aspect-[16/10] rounded-[2rem] overflow-hidden border border-[#112250]/15 shadow-xl hidden lg:block">
+          <div className="relative aspect-[16/10] rounded-2xl overflow-hidden shadow-lg hidden lg:block">
             <img
               src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=800&q=80"
               alt="Compassionate healthcare provider consulting with patient"
               className="h-full w-full object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#070D1E]/85 via-transparent to-transparent" />
-            <div className="absolute bottom-4 left-4 right-4 text-white">
-              <span className="rounded-full bg-[#112250] border border-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#BCE0F5]">
-                Caregiver Network
-              </span>
-              <p className="mt-1 font-heading text-sm font-bold">
+            <div className="absolute inset-x-0 bottom-0 bg-[#070D1E]/80 p-4 text-white">
+              <p className="text-xs font-semibold text-[#BCE0F5]">Caregiver Network</p>
+              <p className="mt-0.5 font-heading text-sm font-semibold">
                 Join our supportive global community today.
               </p>
             </div>
           </div>
 
           <div>
-            <span className="font-callout text-xs font-bold uppercase tracking-widest text-[#3B507D] mb-1 block">
+            <p className="text-sm font-semibold text-[#3B507D] mb-1">
               Join Our Network
-            </span>
-            <h1 className="font-heading text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight text-[#112250]">
+            </p>
+            <h1 className="font-heading text-2xl sm:text-3xl font-bold leading-tight text-[#112250]">
               Create Your Free Account
             </h1>
-            <p className="font-sans mt-2 max-w-xl text-xs sm:text-sm leading-relaxed text-[#3B507D] font-medium">
+            <p className="font-sans mt-2 max-w-xl text-sm leading-relaxed text-[#3B507D] font-normal">
               Join thousands of families, parents, and caregivers benefiting from plain-language medical guides and peer support.
             </p>
           </div>
@@ -99,7 +96,7 @@ export default function SignUpPage({ onNav }: SignUpPageProps) {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="lg:col-span-7"
         >
-          <div className="relative rounded-[2.25rem] border border-[#112250]/15 bg-white/95 p-8 sm:p-10 shadow-2xl backdrop-blur-md">
+          <div className="relative rounded-2xl border border-[#112250]/15 bg-white p-8 sm:p-10 shadow-xl">
             {/* Background image accent */}
             <div className="pointer-events-none absolute right-4 bottom-4 opacity-[0.035]">
               <img src="/rarebridge_zebra_with_book.png" alt="" className="h-28 w-28 object-contain" />

@@ -40,10 +40,10 @@ export default function Footer({ onNav }: FooterProps) {
 
   return (
     <footer className="relative bg-transparent pt-6 sm:pt-10 pb-0 select-none font-body">
-      {/* ================= FLOATING PRE-FOOTER 3-CARD BANNER ================= */}
+      {/* ================= PRE-FOOTER 3-COLUMN HIGHLIGHTS ================= */}
       <div className="mx-auto max-w-5xl px-4 sm:px-6 relative z-20 -mb-10 sm:-mb-12">
-        <div className="rounded-3xl bg-white border border-[#112250]/10 shadow-[0_14px_38px_rgba(7,13,30,0.12)] p-4 sm:p-6 backdrop-blur-md">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 divide-y md:divide-y-0 md:divide-x divide-[#112250]/10">
+        <div className="rounded-2xl bg-white border border-[#112250]/10 shadow-[0_12px_32px_rgba(7,13,30,0.10)] p-4 sm:p-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
             {/* 1. Reliable Information */}
             <div
               onClick={() => onNav && onNav("directory")}
@@ -116,7 +116,7 @@ export default function Footer({ onNav }: FooterProps) {
                     className="h-full w-full object-contain p-0.5"
                   />
                 </div>
-                <span className="font-heading font-black text-xl text-white tracking-tight">
+                <span className="font-heading font-bold text-xl text-white">
                   RareBridge
                 </span>
               </div>
@@ -264,14 +264,14 @@ export default function Footer({ onNav }: FooterProps) {
               </p>
 
               {subscribed ? (
-                <div className="flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-4 py-2 text-xs font-bold text-emerald-300">
+                <div className="flex items-center gap-2 rounded-xl bg-white/10 border border-white/20 px-4 py-2.5 text-xs font-semibold text-emerald-300">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Subscribed! Thank you for staying connected.</span>
                 </div>
               ) : (
                 <form
                   onSubmit={handleSubscribe}
-                  className="relative flex items-center rounded-full bg-white/10 border border-white/20 p-1 pl-3.5 focus-within:bg-white focus-within:border-white transition-all group"
+                  className="relative flex items-center rounded-xl bg-white/10 border border-white/20 p-1 pl-3.5 focus-within:bg-white focus-within:border-white transition-all group"
                 >
                   <Mail className="h-4 w-4 text-white/60 group-focus-within:text-[#112250] shrink-0 mr-2 transition-colors" />
                   <input
@@ -285,7 +285,7 @@ export default function Footer({ onNav }: FooterProps) {
                   />
                   <button
                     type="submit"
-                    className="shrink-0 rounded-full bg-white text-[#112250] hover:bg-[#D6EAF5] group-focus-within:bg-[#112250] group-focus-within:text-white group-focus-within:hover:bg-[#1A3365] px-4 py-2 text-xs font-bold transition-all shadow-sm active:scale-95 cursor-pointer"
+                    className="shrink-0 rounded-lg bg-white text-[#112250] hover:bg-[#D6EAF5] group-focus-within:bg-[#112250] group-focus-within:text-white group-focus-within:hover:bg-[#1A3365] px-4 py-2 text-xs font-bold transition-all active:scale-95 cursor-pointer"
                   >
                     Subscribe
                   </button>

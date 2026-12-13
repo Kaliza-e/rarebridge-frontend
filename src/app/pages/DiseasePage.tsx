@@ -444,11 +444,11 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
   if (loadError || !disease) {
     return (
       <div className="min-h-screen bg-[#F7FBFE] flex items-center justify-center p-6 text-[#112250]">
-        <div className="max-w-md w-full rounded-3xl border border-[#112250]/15 bg-white p-8 text-center shadow-md space-y-4">
+        <div className="max-w-md w-full rounded-2xl border border-[#112250]/12 bg-white p-8 text-center shadow-md space-y-4">
           <ZebraEmptyState message="Disease information unavailable" sub={loadError || "The requested condition record could not be found."} />
           <button
             onClick={onBack}
-            className="inline-flex items-center gap-2 rounded-full bg-[#112250] hover:bg-[#1C376F] text-white px-6 py-3 text-sm font-bold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#112250] hover:bg-[#1C376F] text-white px-6 py-3 text-sm font-semibold transition-colors cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             <span>Return to Disease Guide</span>
@@ -473,7 +473,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsBookSidebarOpen(false)}
-              className="fixed inset-0 z-50 bg-[#112250]/40 backdrop-blur-xs cursor-pointer"
+              className="fixed inset-0 z-50 bg-[#112250]/45 cursor-pointer"
             />
 
             {/* Drawer panel */}
@@ -487,23 +487,20 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
               {/* Drawer Header */}
               <div className="p-4 sm:p-5 border-b border-[#112250]/10 bg-[#F7FBFE] flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <div className="h-10 w-10 rounded-xl bg-[#112250] flex items-center justify-center text-white shadow-xs">
+                  <div className="h-10 w-10 rounded-xl bg-[#112250] flex items-center justify-center text-white">
                     <BookOpen className="h-5 w-5 text-[#BCE0F5]" />
                   </div>
                   <div>
-                    <h3 className="font-heading font-black text-base text-[#112250] flex items-center gap-2">
-                      <span>Book of Diseases</span>
-                      <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#D6EAF5] text-[#112250]">
-                        {allDiseases.length} Chapters
-                      </span>
+                    <h3 className="font-heading font-bold text-base text-[#112250]">
+                      Book of Diseases
                     </h3>
-                    <p className="text-xs text-[#3B507D]">Select any condition to switch chapter</p>
+                    <p className="text-xs text-[#3B507D]">{allDiseases.length} chapters · Select any condition</p>
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsBookSidebarOpen(false)}
-                  className="h-8 w-8 rounded-full hover:bg-[#112250]/10 flex items-center justify-center text-[#3B507D] hover:text-[#112250] transition-colors cursor-pointer"
+                  className="h-8 w-8 rounded-lg hover:bg-[#112250]/10 flex items-center justify-center text-[#3B507D] hover:text-[#112250] transition-colors cursor-pointer"
                   aria-label="Close Book of Diseases"
                 >
                   <X className="h-5 w-5" />
@@ -531,16 +528,16 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                   )}
                 </div>
 
-                {/* Category Pills */}
+                {/* Category Filters */}
                 <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none py-0.5 text-xs">
                   {bookCategories.map((cat) => (
                     <button
                       key={cat}
                       onClick={() => setBookSelectedCat(cat)}
-                      className={`shrink-0 px-2.5 py-1 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                      className={`shrink-0 px-2.5 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                         bookSelectedCat === cat
                           ? "bg-[#112250] text-white"
-                          : "bg-[#F5F4F0] text-[#3B507D] hover:bg-[#D6EAF5] hover:text-[#112250]"
+                          : "bg-[#EDF6FC] text-[#3B507D] hover:bg-[#D6EAF5] hover:text-[#112250]"
                       }`}
                     >
                       {cat}
@@ -550,7 +547,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
               </div>
 
               {/* Disease List Items */}
-              <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
+              <div className="flex-1 overflow-y-auto p-3 space-y-1">
                 {filteredBookDiseases.length === 0 ? (
                   <div className="p-8 text-center text-sm text-[#3B507D]">
                     No diseases match your search.
@@ -564,10 +561,10 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                       <button
                         key={d.id || d.name}
                         onClick={() => handleSelectDisease(d.id || d.name)}
-                        className={`w-full text-left p-3 rounded-2xl transition-all cursor-pointer flex items-center justify-between gap-3 ${
+                        className={`w-full text-left p-3 rounded-xl transition-colors cursor-pointer flex items-center justify-between gap-3 ${
                           isCurrent
-                            ? "bg-[#112250] text-white shadow-sm ring-2 ring-[#112250]/30"
-                            : "hover:bg-[#D6EAF5]/40 text-[#112250] border border-transparent hover:border-[#112250]/10"
+                            ? "bg-[#112250] text-white"
+                            : "hover:bg-[#EDF6FC] text-[#112250]"
                         }`}
                       >
                         <div className="min-w-0 flex-1">
@@ -576,18 +573,18 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           </p>
                           <div className="flex items-center gap-2 mt-0.5">
                             {d.category && (
-                              <span className={`text-[11px] truncate ${isCurrent ? "text-[#BCE0F5]" : "text-[#3B507D]"}`}>
+                              <span className={`text-xs truncate ${isCurrent ? "text-[#BCE0F5]" : "text-[#3B507D]"}`}>
                                 {d.category}
                               </span>
                             )}
                           </div>
                         </div>
                         {isCurrent ? (
-                          <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#BCE0F5] text-[#112250]">
+                          <span className="shrink-0 text-xs font-semibold text-[#BCE0F5]">
                             Reading
                           </span>
                         ) : (
-                          <ChevronRight className="h-4 w-4 text-[#3B507D]/40 shrink-0" />
+                          <ChevronRight className="h-4 w-4 text-[#3B507D]/50 shrink-0" />
                         )}
                       </button>
                     );
@@ -611,38 +608,36 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
         )}
       </AnimatePresence>
 
-      {/* ================= SLEEK READER TOP BAR (Replaces fixed navbar on disease view) ================= */}
-      <nav aria-label="Reader Navigation" className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#112250]/10 shadow-xs">
+      {/* ================= READER TOP BAR ================= */}
+      <nav aria-label="Reader Navigation" className="sticky top-0 z-40 bg-white border-b border-[#112250]/10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-4">
           {/* Left: Back to Disease Guide + Book of Diseases Toggle */}
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
               onClick={onBack}
-              className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-heading font-bold text-[#3B507D] hover:text-[#112250] hover:bg-[#D6EAF5]/50 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-heading font-semibold text-[#3B507D] hover:text-[#112250] hover:bg-[#EDF6FC] transition-colors cursor-pointer"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Disease Guide</span>
               <span className="sm:hidden">Guide</span>
             </button>
 
-            <div className="h-4 w-px bg-[#112250]/15" />
-
             <button
               type="button"
               onClick={() => setIsBookSidebarOpen(!isBookSidebarOpen)}
-              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-heading font-bold transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-1.5 text-xs font-heading font-semibold transition-colors cursor-pointer ${
                 isBookSidebarOpen
-                  ? "bg-[#112250] text-white shadow-xs"
-                  : "bg-[#D6EAF5]/60 hover:bg-[#D6EAF5] text-[#112250] border border-[#112250]/10"
+                  ? "bg-[#112250] text-white"
+                  : "bg-[#EDF6FC] hover:bg-[#D6EAF5] text-[#112250]"
               }`}
               title="Open Book of Diseases"
             >
               <BookOpen className="h-3.5 w-3.5" />
               <span>Book of Diseases</span>
               {allDiseases.length > 0 && (
-                <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-black ${isBookSidebarOpen ? "bg-white/20 text-white" : "bg-white text-[#112250]"}`}>
-                  {allDiseases.length}
+                <span className={`text-xs ${isBookSidebarOpen ? "text-[#BCE0F5]" : "text-[#3B507D]"}`}>
+                  ({allDiseases.length})
                 </span>
               )}
             </button>
@@ -653,7 +648,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
             <button
               type="button"
               onClick={() => generateDiseasePDF(disease)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#112250] hover:bg-[#1C376F] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-heading font-bold text-white shadow-xs transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-lg bg-[#112250] hover:bg-[#1C376F] px-3.5 py-1.5 sm:px-4 sm:py-2 text-xs font-heading font-semibold text-white transition-colors cursor-pointer"
             >
               <Download className="h-3.5 w-3.5 text-[#BCE0F5] shrink-0" />
               <span className="hidden sm:inline">Download Family Guide (PDF)</span>
@@ -665,40 +660,39 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
 
       {/* ================= EDITORIAL HEADER ================= */}
       <header className="relative pt-6 sm:pt-8 pb-4 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Header Row: Title & Badges (Repetitive paragraph removed so user reads directly in Overview tab) */}
-        <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 pb-4 border-b border-[#112250]/10">
-          <div className="space-y-3 max-w-3xl">
-            {/* Meta Tags */}
-            <div className="flex flex-wrap items-center gap-2">
-              {disease.category && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-[#D6EAF5] px-3 py-1 text-xs font-heading font-bold text-[#112250]">
-                  <Dna className="h-3 w-3 text-[#112250]" />
-                  <span>{disease.category}</span>
-                </span>
-              )}
-              {disease.inheritancePattern && (
-                <span className="inline-flex items-center rounded-full bg-white border border-[#112250]/15 px-3 py-1 text-xs font-semibold text-[#3B507D]">
-                  {disease.inheritancePattern}
-                </span>
-              )}
-              {(disease as any).researchStatus && (
-                <span className="inline-flex items-center rounded-full bg-[#F5F4F0] border border-[#112250]/10 px-3 py-1 text-xs font-semibold text-[#3B507D]">
-                  {(disease as any).researchStatus}
-                </span>
-              )}
-            </div>
-
-            {/* Prominent Editorial Title */}
-            <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-black text-[#112250] tracking-tight leading-tight">
-              {disease.name}
-            </h1>
+        <div className="space-y-2 max-w-3xl">
+          {/* Clean inline metadata */}
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-semibold text-[#3B507D]">
+            {disease.category && (
+              <span className="inline-flex items-center gap-1.5 text-[#112250]">
+                <Dna className="h-3.5 w-3.5 text-[#3B507D]" />
+                <span>{disease.category}</span>
+              </span>
+            )}
+            {disease.inheritancePattern && (
+              <>
+                <span aria-hidden="true" className="text-[#3B507D]/40">·</span>
+                <span>{disease.inheritancePattern}</span>
+              </>
+            )}
+            {(disease as any).researchStatus && (
+              <>
+                <span aria-hidden="true" className="text-[#3B507D]/40">·</span>
+                <span>{(disease as any).researchStatus}</span>
+              </>
+            )}
           </div>
+
+          {/* Prominent Editorial Title */}
+          <h1 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold text-[#112250] leading-tight">
+            {disease.name}
+          </h1>
         </div>
       </header>
 
       {/* ================= STICKY HORIZONTAL TAB NAVIGATION ================= */}
       {tabs.length > 0 && (
-        <section className="sticky top-[49px] sm:top-[53px] z-30 py-2.5 bg-[#F7FBFE]/90 backdrop-blur-md border-b border-[#112250]/10 shadow-2xs">
+        <section className="sticky top-[49px] sm:top-[53px] z-30 py-2.5 bg-[#F7FBFE] border-b border-[#112250]/10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto scrollbar-none py-1">
               {tabs.map((tab) => {
@@ -708,10 +702,10 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                   <button
                     key={tab.id}
                     onClick={() => navigateToTab(tab.id)}
-                    className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 sm:px-4.5 sm:py-2.5 rounded-full text-xs sm:text-sm font-heading font-bold transition-all whitespace-nowrap cursor-pointer min-h-[44px] ${
+                    className={`inline-flex shrink-0 items-center gap-2 px-4 py-2 rounded-lg text-xs sm:text-sm font-heading font-semibold transition-colors whitespace-nowrap cursor-pointer min-h-[40px] ${
                       isActive
-                        ? "bg-[#112250] text-white shadow-sm"
-                        : "text-[#3B507D] hover:text-[#112250] hover:bg-[#D6EAF5]/50 bg-white border border-[#112250]/10"
+                        ? "bg-[#112250] text-white"
+                        : "text-[#3B507D] hover:text-[#112250] hover:bg-[#EDF6FC] bg-white border border-[#112250]/10"
                     }`}
                   >
                     <IconComp className={`h-4 w-4 shrink-0 ${isActive ? "text-[#BCE0F5]" : "text-[#3B507D]"}`} />
@@ -729,7 +723,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
         <div className="grid gap-8 lg:grid-cols-12">
           {/* ================= LEFT COLUMN: MAIN READING CANVAS (8 COLS) ================= */}
           <main className="lg:col-span-8">
-            <div className="rounded-3xl border border-[#112250]/12 bg-white p-6 sm:p-8 lg:p-10 shadow-xs space-y-8">
+            <div className="rounded-2xl border border-[#112250]/12 bg-white p-6 sm:p-8 lg:p-10 space-y-8">
               {/* Dynamic Tab Editorial Content */}
               <AnimatePresence mode="wait">
                 {/* ── 1. OVERVIEW TAB ── */}
@@ -743,7 +737,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                     className="space-y-8"
                   >
                     <div id="sec-about" className="space-y-4">
-                      <h2 className="font-heading font-black text-2xl sm:text-3xl text-[#112250] pb-3 border-b border-[#112250]/10 flex items-center gap-2.5">
+                      <h2 className="font-heading font-bold text-2xl sm:text-3xl text-[#112250] flex items-center gap-2.5">
                         <BookOpen className="h-6 w-6 text-[#112250]" />
                         <span>About {disease.name}</span>
                       </h2>
@@ -760,8 +754,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                 </p>
                               )}
                               {disease.overview.medical && (
-                                <div className="rounded-xl bg-[#F5F4F0] border-l-4 border-[#112250] p-4 sm:p-5 my-4">
-                                  <span className="font-heading font-bold text-sm uppercase tracking-wider text-[#112250] block mb-1">
+                                <div className="rounded-r-xl bg-[#F7FBFE] border-l-4 border-[#112250] p-4 sm:p-5 my-4">
+                                  <span className="font-heading font-semibold text-sm text-[#112250] block mb-1">
                                     Clinical Definition
                                   </span>
                                   <p className="text-sm sm:text-base text-[#112250]/90 leading-relaxed">
@@ -865,7 +859,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           ))}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">Causes documentation currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">Causes documentation currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -897,8 +891,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                   {type.title || `Subtype ${idx + 1}`}
                                 </h3>
                                 {type.stage && (
-                                  <span className="rounded-full bg-[#112250] px-2.5 py-0.5 text-xs font-bold text-white uppercase">
-                                    {type.stage}
+                                  <span className="text-xs font-semibold text-[#3B507D]">
+                                    · {type.stage}
                                   </span>
                                 )}
                               </div>
@@ -943,7 +937,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           )}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">Symptom details currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">Symptom details currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -975,8 +969,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           {diagnosticSteps.map((step: any, idx: number) => (
                             <div key={idx} className="space-y-1.5">
                               <h3 className="font-heading font-bold text-lg text-[#112250] flex items-center gap-2">
-                                <span className="font-black text-sm text-[#112250] bg-[#D6EAF5] px-2 py-0.5 rounded-full">
-                                  Step {idx + 1}
+                                <span className="font-semibold text-sm text-[#3B507D]">
+                                  Step {idx + 1}:
                                 </span>
                                 <span>{step.name || step.title || step.test || `Diagnostic Test #${idx + 1}`}</span>
                               </h3>
@@ -987,7 +981,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           ))}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">Diagnostic testing details currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">Diagnostic testing details currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -1020,7 +1014,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           <div id="sec-therapies" className="space-y-3">
                             <h3 className="font-heading font-bold text-xl text-[#112250] flex items-center gap-2">
                               <Activity className="h-5 w-5 text-[#112250]" />
-                              <span>1. Recommended Therapies</span>
+                              <span>Recommended Therapies</span>
                             </h3>
                             {Array.isArray(disease.lifestyleAndDailySupport?.therapies) && disease.lifestyleAndDailySupport.therapies.length > 0 ? (
                               <ul className="space-y-2.5 pl-2">
@@ -1032,30 +1026,30 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                 ))}
                               </ul>
                             ) : (
-                              <p className="text-base text-[#3B507D] italic pl-2">Physical, speech, and occupational therapies.</p>
+                              <p className="text-base text-[#3B507D] pl-2">Physical, speech, and occupational therapies.</p>
                             )}
                           </div>
 
                           {/* Nutrition */}
-                          <div id="sec-nutrition" className="space-y-3 pt-4 border-t border-[#112250]/10">
+                          <div id="sec-nutrition" className="space-y-3 pt-2">
                             <h3 className="font-heading font-bold text-xl text-[#112250] flex items-center gap-2">
                               <HeartPulse className="h-5 w-5 text-[#112250]" />
-                              <span>2. Dietary & Nutritional Considerations</span>
+                              <span>Dietary &amp; Nutritional Considerations</span>
                             </h3>
                             <div className="text-base text-[#112250]/90 font-normal leading-relaxed pl-2">
                               {disease.lifestyleAndDailySupport?.nutrition ? (
                                 <LinkifiedText text={disease.lifestyleAndDailySupport.nutrition} />
                               ) : (
-                                <p className="text-base text-[#3B507D] italic">Nutritional and dietary guidelines.</p>
+                                <p className="text-base text-[#3B507D]">Nutritional and dietary guidelines.</p>
                               )}
                             </div>
                           </div>
 
                           {/* Assistive Devices */}
-                          <div id="sec-devices" className="space-y-3 pt-4 border-t border-[#112250]/10">
+                          <div id="sec-devices" className="space-y-3 pt-2">
                             <h3 className="font-heading font-bold text-xl text-[#112250] flex items-center gap-2">
                               <Zap className="h-5 w-5 text-[#112250]" />
-                              <span>3. Assistive Devices & Medical Equipment</span>
+                              <span>Assistive Devices &amp; Medical Equipment</span>
                             </h3>
                             {Array.isArray(disease.lifestyleAndDailySupport?.devices) && disease.lifestyleAndDailySupport.devices.length > 0 ? (
                               <ul className="space-y-2.5 pl-2">
@@ -1067,15 +1061,15 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                 ))}
                               </ul>
                             ) : (
-                              <p className="text-base text-[#3B507D] italic pl-2">Assistive equipment and mobility aids.</p>
+                              <p className="text-base text-[#3B507D] pl-2">Assistive equipment and mobility aids.</p>
                             )}
                           </div>
 
                           {/* Caregiver Tips */}
-                          <div id="sec-caregiver" className="space-y-3 pt-4 border-t border-[#112250]/10">
+                          <div id="sec-caregiver" className="space-y-3 pt-2">
                             <h3 className="font-heading font-bold text-xl text-[#112250] flex items-center gap-2">
                               <CheckCircle className="h-5 w-5 text-[#112250]" />
-                              <span>4. Daily Caregiver Advice & Support</span>
+                              <span>Daily Caregiver Advice &amp; Support</span>
                             </h3>
                             {Array.isArray(disease.lifestyleAndDailySupport?.caregiverAdvice) && disease.lifestyleAndDailySupport.caregiverAdvice.length > 0 ? (
                               <ul className="space-y-2.5 pl-2">
@@ -1087,7 +1081,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                 ))}
                               </ul>
                             ) : (
-                              <p className="text-base text-[#3B507D] italic pl-2">Practical caregiver coping advice.</p>
+                              <p className="text-base text-[#3B507D] pl-2">Practical caregiver coping advice.</p>
                             )}
                           </div>
                         </div>
@@ -1132,7 +1126,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           ))}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">Investigational pipeline details currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">Investigational pipeline details currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -1192,7 +1186,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           })}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">FAQ documentation currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">FAQ documentation currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -1234,8 +1228,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                   className="flex w-full items-center justify-between p-4 sm:p-5 text-left font-heading font-bold text-base text-[#112250] hover:bg-[#D6EAF5]/40 transition-colors cursor-pointer"
                                 >
                                   <span className="flex items-center gap-2.5 pr-2">
-                                    <span className="rounded-full bg-[#112250] px-2.5 py-0.5 text-xs font-bold text-white shrink-0">
-                                      Myth
+                                    <span className="text-xs font-bold text-[#3B507D] shrink-0">
+                                      Myth:
                                     </span>
                                     <span>{mythText}</span>
                                   </span>
@@ -1246,11 +1240,11 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                                   )}
                                 </button>
                                 {isOpen && (
-                                  <div className="p-4 sm:p-5 pt-0 border-t border-[#112250]/10 bg-white">
-                                    <div className="rounded-xl bg-[#F5F4F0] border-l-4 border-[#112250] p-4">
+                                  <div className="p-4 sm:p-5 pt-3 border-t border-[#112250]/10 bg-white">
+                                    <div className="rounded-r-xl bg-[#F7FBFE] border-l-4 border-[#112250] p-4">
                                       <div className="flex items-center gap-2 mb-1">
                                         <CheckCircle className="h-4 w-4 text-[#112250]" />
-                                        <span className="font-heading font-bold text-xs uppercase tracking-wider text-[#112250]">
+                                        <span className="font-heading font-semibold text-xs text-[#112250]">
                                           Medical Fact
                                         </span>
                                       </div>
@@ -1265,7 +1259,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           })}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">No Myth vs. Fact pairs available.</p>
+                        <p className="text-base text-[#3B507D]">No Myth vs. Fact pairs available.</p>
                       )}
                     </div>
                   </motion.div>
@@ -1329,7 +1323,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                           ))}
                         </div>
                       ) : (
-                        <p className="text-base text-[#3B507D] italic">Specialist directory currently being updated.</p>
+                        <p className="text-base text-[#3B507D]">Specialist directory currently being updated.</p>
                       )}
                     </div>
                   </motion.div>
@@ -1349,13 +1343,13 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
           <aside className="lg:col-span-4 space-y-6">
             <div className="lg:sticky lg:top-28 space-y-6">
               {/* Sidebar Box 0: Book of Diseases Quick Switcher */}
-              <div className="rounded-3xl border border-[#112250]/12 bg-[#D6EAF5]/40 p-5 space-y-3">
+              <div className="rounded-2xl border border-[#112250]/12 bg-[#EDF6FC] p-5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-xs font-heading font-black text-[#112250] uppercase tracking-wider">
+                  <div className="flex items-center gap-2 text-sm font-heading font-bold text-[#112250]">
                     <BookOpen className="h-4 w-4 text-[#112250]" />
                     <span>Book of Diseases</span>
                   </div>
-                  <span className="text-[11px] font-bold text-[#3B507D]">
+                  <span className="text-xs font-medium text-[#3B507D]">
                     {allDiseases.length} chapters
                   </span>
                 </div>
@@ -1365,28 +1359,26 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                 <button
                   type="button"
                   onClick={() => setIsBookSidebarOpen(true)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#112250] hover:bg-[#1C376F] px-4 py-2.5 text-xs font-heading font-bold text-white shadow-xs transition-colors cursor-pointer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#112250] hover:bg-[#1C376F] px-4 py-2.5 text-xs font-heading font-semibold text-white transition-colors cursor-pointer"
                 >
                   <BookOpen className="h-3.5 w-3.5 text-[#BCE0F5]" />
                   <span>Browse All Chapters</span>
                 </button>
               </div>
 
-              {/* Sidebar Box 1: At a Glance (Key Clinical Facts & Takeaways) */}
-              <div className="rounded-3xl border border-[#112250]/12 bg-white p-6 shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-3 border-b border-[#112250]/10">
+              {/* Sidebar Box 1: At a Glance */}
+              <div className="rounded-2xl border border-[#112250]/12 bg-white p-6 space-y-4">
+                <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#D6EAF5] text-[#112250]">
-                      <ShieldCheck className="h-4 w-4" />
-                    </span>
-                    <h3 className="font-heading font-black text-sm uppercase tracking-wider text-[#112250]">
+                    <ShieldCheck className="h-4 w-4 text-[#112250]" />
+                    <h3 className="font-heading font-bold text-sm text-[#112250]">
                       At a Glance
                     </h3>
                   </div>
                   <BabyZebraBadge size={20} />
                 </div>
 
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {keyTakeaways.map((point, idx) => (
                     <div key={idx} className="flex items-start gap-2.5 text-sm text-[#112250]/90 font-normal leading-relaxed">
                       <span className="h-1.5 w-1.5 rounded-full bg-[#112250] mt-2 shrink-0" />
@@ -1398,8 +1390,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
 
               {/* Sidebar Box 2: Contextual "Jump to" List */}
               {jumpLinks.length > 0 && (
-                <div className="rounded-3xl border border-[#112250]/12 bg-white p-6 shadow-xs space-y-3">
-                  <h4 className="font-heading font-black text-xs uppercase tracking-wider text-[#112250] flex items-center gap-2">
+                <div className="rounded-2xl border border-[#112250]/12 bg-white p-6 space-y-3">
+                  <h4 className="font-heading font-bold text-sm text-[#112250] flex items-center gap-2">
                     <Zap className="h-4 w-4 text-[#112250]" />
                     <span>In this section</span>
                   </h4>
@@ -1408,7 +1400,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                       <a
                         key={idx}
                         href={link.href}
-                        className="flex items-center justify-between rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#112250] bg-[#F7FBFE] hover:bg-[#D6EAF5]/60 transition-colors min-h-[44px]"
+                        className="flex items-center justify-between rounded-lg px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-[#112250] bg-[#F7FBFE] hover:bg-[#EDF6FC] transition-colors min-h-[40px]"
                       >
                         <span>{link.label}</span>
                         <ChevronRight className="h-4 w-4 text-[#3B507D]" />
@@ -1419,11 +1411,11 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
               )}
 
               {/* Sidebar Box 3: Ask Rare-Ze Assistant */}
-              <div className="rounded-3xl border border-[#112250]/12 bg-white p-6 shadow-xs space-y-3">
+              <div className="rounded-2xl border border-[#112250]/12 bg-white p-6 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
                     <Bot className="h-5 w-5 text-[#112250]" />
-                    <span className="font-heading font-black text-sm text-[#112250]">Rare-Ze Assistant</span>
+                    <span className="font-heading font-bold text-sm text-[#112250]">Rare-Ze Assistant</span>
                   </div>
                   <BabyZebraBadge size={22} />
                 </div>
@@ -1433,7 +1425,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                 <button
                   type="button"
                   onClick={openRareZeChat}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#112250] hover:bg-[#1C376F] px-4 py-3 text-xs sm:text-sm font-bold text-white shadow-xs transition-all duration-200 cursor-pointer min-h-[44px]"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#112250] hover:bg-[#1C376F] px-4 py-3 text-xs sm:text-sm font-semibold text-white transition-colors cursor-pointer min-h-[44px]"
                 >
                   <MessageCircle className="h-4 w-4 text-[#BCE0F5]" />
                   <span>Chat with Rare-Ze</span>
@@ -1441,8 +1433,8 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
               </div>
 
               {/* Sidebar Box 4: Quick PDF Download Action */}
-              <div className="rounded-3xl border border-[#112250]/12 bg-[#F5F4F0] p-6 text-center space-y-2.5">
-                <h4 className="font-heading font-black text-xs uppercase tracking-wider text-[#112250]">
+              <div className="rounded-2xl border border-[#112250]/12 bg-[#F5F4F0] p-6 text-center space-y-2.5">
+                <h4 className="font-heading font-bold text-sm text-[#112250]">
                   Printable Guide
                 </h4>
                 <p className="text-xs text-[#3B507D] font-normal leading-relaxed">
@@ -1451,7 +1443,7 @@ export default function DiseasePage({ diseaseId, onBack, onSelectDisease }: Dise
                 <button
                   type="button"
                   onClick={() => generateDiseasePDF(disease)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-white border border-[#112250]/20 hover:border-[#112250] px-4 py-2.5 text-xs font-bold text-[#112250] transition-colors cursor-pointer shadow-2xs min-h-[44px]"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-white border border-[#112250]/20 hover:border-[#112250] px-4 py-2.5 text-xs font-semibold text-[#112250] transition-colors cursor-pointer min-h-[44px]"
                 >
                   <Download className="h-3.5 w-3.5 text-[#112250]" />
                   <span>Download PDF</span>

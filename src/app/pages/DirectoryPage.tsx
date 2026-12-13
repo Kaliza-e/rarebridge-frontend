@@ -144,30 +144,26 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
 
   return (
     <div className="relative min-h-screen bg-transparent pb-24 text-[#112250] selection:bg-[#DDF0FA] selection:text-[#112250] overflow-hidden">
-      {/* ================= HERO SECTION WITH BACKGROUND IMAGE ================= */}
-      <section className="relative overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-2 mb-6 rounded-[2rem] sm:rounded-[2.75rem] border border-[#112250]/15 shadow-xl bg-[#070D1E]">
-        {/* Background Photo & Dark Gradient Overlays */}
+      {/* ================= HERO SECTION ================= */}
+      <section className="relative overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-2 mb-6 rounded-2xl border border-[#112250]/12 shadow-lg bg-[#070D1E]">
+        {/* Background Photo & Clean Solid Scrim */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=1600&q=80"
             alt="Clinical specialist reviewing medical guides and diagnostic literature"
             className="h-full w-full object-cover object-center"
           />
-          {/* Multi-layer gradient overlays to guarantee WCAG AAA text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070D1E]/85 via-[#0D1B3E]/80 to-[#070D1E]/92 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#070D1E]/40 to-[#070D1E]/80 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#070D1E]/75 pointer-events-none" />
         </div>
 
         {/* Content Container */}
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20 text-center">
-          {/* Centered Pill Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-white shadow-xs mb-5">
-            <FourPointStar size={11} className="text-[#7DD3FC] shrink-0" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">RareBridge Knowledge Base</span>
-          </div>
+          <p className="text-sm font-semibold text-[#BCE0F5] mb-3">
+            RareBridge Knowledge Base
+          </p>
 
           {/* Centered Large Headline */}
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black leading-[1.18] tracking-tight text-white max-w-4xl mx-auto drop-shadow-sm">
+          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.18] text-white max-w-4xl mx-auto">
             Disease Guide
           </h1>
 
@@ -178,7 +174,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
 
           {/* Centered Search Bar */}
           <div className="mt-8 max-w-2xl mx-auto">
-            <div className="relative flex items-center rounded-full border-2 border-white/30 bg-white p-2 shadow-2xl focus-within:border-white focus-within:ring-2 focus-within:ring-[#38BDF8] transition-all">
+            <div className="relative flex items-center rounded-xl border border-white/30 bg-white p-2 shadow-xl focus-within:border-white focus-within:ring-2 focus-within:ring-[#38BDF8] transition-all">
               <Search className="ml-3 h-5 w-5 text-[#3B507D] shrink-0" />
               <input
                 type="text"
@@ -195,7 +191,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
               {query && (
                 <button
                   onClick={() => setQuery("")}
-                  className="mr-2 rounded-full bg-[#EDF6FC] p-2 text-xs font-bold text-[#112250] hover:bg-[#DDF0FA] transition-colors cursor-pointer"
+                  className="mr-2 rounded-lg bg-[#EDF6FC] p-2 text-xs font-bold text-[#112250] hover:bg-[#DDF0FA] transition-colors cursor-pointer"
                   aria-label="Clear search query"
                 >
                   <X className="h-4 w-4" />
@@ -203,7 +199,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
               )}
               <button
                 onClick={() => { }}
-                className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#112250] px-6 py-2.5 text-sm font-bold text-white hover:bg-[#1e3a7a] transition-colors shrink-0 shadow-xs cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-2 rounded-lg bg-[#112250] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1e3a7a] transition-colors shrink-0 cursor-pointer"
               >
                 <span>Search</span>
               </button>
@@ -214,12 +210,11 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
 
       {/* ================= FILTERS & LISTING SECTION ================= */}
       <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
-        {/* Category Pills & Status Select */}
-        <div className="mb-8 rounded-3xl border border-[#BCE0F5] bg-white p-6 shadow-xs">
+        {/* Category Filters & Status Select */}
+        <div className="mb-8 rounded-2xl border border-[#112250]/12 bg-white p-5 sm:p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-            {/* Categories scrollable */}
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-callout mr-2 text-xs font-bold uppercase tracking-wider text-[#3B507D] flex items-center gap-1.5">
+              <span className="mr-1 text-xs font-semibold text-[#3B507D] flex items-center gap-1.5">
                 <Filter className="h-4 w-4" />
                 Category:
               </span>
@@ -232,17 +227,14 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
                   <button
                     key={category}
                     onClick={() => setCat(category)}
-                    className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold rounded-full transition-all cursor-pointer ${isActive
-                        ? "bg-[#112250] text-white font-bold shadow-xs"
+                    className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-colors cursor-pointer ${isActive
+                        ? "bg-[#112250] text-white"
                         : "text-[#112250] bg-[#EDF6FC] hover:bg-[#DDF0FA]"
                       }`}
                   >
                     <span>{category}</span>
-                    <span
-                      className={`text-[10px] px-1.5 py-0.5 rounded-full font-bold ${isActive ? "bg-white/20 text-white" : "bg-black/5 text-[#3B507D]"
-                        }`}
-                    >
-                      {count}
+                    <span className={`text-[11px] ${isActive ? "text-white/80" : "text-[#3B507D]"}`}>
+                      ({count})
                     </span>
                   </button>
                 );
@@ -255,7 +247,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
                 value={status}
                 onChange={(e) => setStatus(e.target.value)}
                 aria-label="Filter conditions by research status"
-                className="rounded-full border border-[#BCE0F5] bg-[#FAF9F5] px-4 py-2 text-xs font-bold text-[#112250] outline-none hover:border-[#112250] transition-colors cursor-pointer"
+                className="rounded-lg border border-[#112250]/15 bg-[#F7FBFE] px-4 py-2 text-xs font-semibold text-[#112250] outline-none hover:border-[#112250] transition-colors cursor-pointer"
               >
                 {STATUS_FILTERS.map((s) => (
                   <option key={s} value={s}>
@@ -267,7 +259,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
               {(cat !== "All" || status !== "All Status" || query) && (
                 <button
                   onClick={clearFilters}
-                  className="rounded-full border border-[#D4183D]/30 bg-[#FDE8E8] px-4 py-2 text-xs font-bold text-[#D4183D] hover:bg-[#D4183D] hover:text-white transition-all cursor-pointer"
+                  className="rounded-lg border border-[#D4183D]/30 bg-[#FDE8E8] px-4 py-2 text-xs font-semibold text-[#D4183D] hover:bg-[#D4183D] hover:text-white transition-colors cursor-pointer"
                 >
                   Clear filters
                 </button>
@@ -323,14 +315,14 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
             ))}
           </motion.div>
         ) : (
-          <div className="rounded-3xl border border-[#BCE0F5] bg-white p-8 sm:p-12 text-center shadow-xs">
+          <div className="rounded-2xl border border-[#112250]/12 bg-white p-8 sm:p-12 text-center">
             <ZebraEmptyState
               message="No conditions match your search criteria"
               sub="Try broadening your keywords or clearing selected category filters."
             />
             <button
               onClick={clearFilters}
-              className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#112250] px-6 py-3 text-sm font-bold text-white hover:bg-[#1e3a7a] transition-colors cursor-pointer shadow-xs"
+              className="mt-4 inline-flex items-center gap-2 rounded-xl bg-[#112250] px-6 py-3 text-sm font-semibold text-white hover:bg-[#1e3a7a] transition-colors cursor-pointer"
             >
               <span>Reset All Filters</span>
             </button>
@@ -343,7 +335,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
             <button
               disabled={safeCurrentPage === 1}
               onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#BCE0F5] bg-white text-sm font-bold text-[#112250] disabled:opacity-30 hover:bg-[#EDF6FC] transition-colors cursor-pointer disabled:cursor-not-allowed shadow-xs"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#112250]/15 bg-white text-sm font-semibold text-[#112250] disabled:opacity-30 hover:bg-[#EDF6FC] transition-colors cursor-pointer disabled:cursor-not-allowed"
               aria-label="Previous Page"
             >
               <ChevronLeft className="h-4 w-4" />
@@ -355,9 +347,9 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
                 onClick={() => setCurrentPage(page)}
                 aria-label={`Go to page ${page}`}
                 aria-current={safeCurrentPage === page ? "page" : undefined}
-                className={`flex h-11 min-w-[2.75rem] items-center justify-center rounded-full border px-3 text-sm font-black transition-all cursor-pointer shadow-xs ${safeCurrentPage === page
-                    ? "border-[#112250] bg-[#112250] text-white shadow-md shadow-[#112250]/20"
-                    : "border-[#BCE0F5] bg-white text-[#112250] hover:bg-[#EDF6FC]"
+                className={`flex h-10 min-w-[2.5rem] items-center justify-center rounded-lg border px-3 text-sm font-semibold transition-colors cursor-pointer ${safeCurrentPage === page
+                    ? "border-[#112250] bg-[#112250] text-white"
+                    : "border-[#112250]/15 bg-white text-[#112250] hover:bg-[#EDF6FC]"
                   }`}
               >
                 {page}
@@ -367,7 +359,7 @@ export default function DirectoryPage({ onDisease }: DirectoryPageProps) {
             <button
               disabled={safeCurrentPage === totalPages}
               onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#BCE0F5] bg-white text-sm font-bold text-[#112250] disabled:opacity-30 hover:bg-[#EDF6FC] transition-colors cursor-pointer disabled:cursor-not-allowed shadow-xs"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#112250]/15 bg-white text-sm font-semibold text-[#112250] disabled:opacity-30 hover:bg-[#EDF6FC] transition-colors cursor-pointer disabled:cursor-not-allowed"
               aria-label="Next Page"
             >
               <ChevronRight className="h-4 w-4" />

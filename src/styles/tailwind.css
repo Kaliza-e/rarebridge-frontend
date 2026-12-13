@@ -28,7 +28,7 @@ h5,
 h6 {
   font-family: "Afacad", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 h1 {

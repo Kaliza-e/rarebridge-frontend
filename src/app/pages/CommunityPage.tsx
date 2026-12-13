@@ -155,42 +155,32 @@ export default function CommunityPage() {
 
   return (
     <div className="relative min-h-screen bg-transparent pb-24 text-[#112250] selection:bg-[#BCE0F5] selection:text-[#112250]">
-      {/* ================= CENTERED HERO BANNER (TOUR ARCHITECTURE) ================= */}
-      {/* ================= HERO SECTION WITH BACKGROUND IMAGE ================= */}
-      <section className="relative overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-2 mb-6 rounded-[2rem] sm:rounded-[2.75rem] border border-[#112250]/15 shadow-xl bg-[#070D1E]">
-        {/* Background Photo & Dark Gradient Overlays */}
+      {/* ================= HERO SECTION ================= */}
+      <section className="relative overflow-hidden mx-4 sm:mx-6 lg:mx-8 mt-2 mb-6 rounded-2xl border border-[#112250]/12 shadow-lg bg-[#070D1E]">
+        {/* Background Photo & Clean Solid Scrim */}
         <div className="absolute inset-0 z-0">
           <img
             src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1600&q=80"
             alt="Caregivers and parents sharing supportive connection and encouragement"
             className="h-full w-full object-cover object-center"
           />
-          {/* Multi-layer gradient overlays to guarantee WCAG AAA text legibility */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#070D1E]/85 via-[#0D1B3E]/80 to-[#070D1E]/92 pointer-events-none" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-[#070D1E]/40 to-[#070D1E]/80 pointer-events-none" />
+          <div className="absolute inset-0 bg-[#070D1E]/75 pointer-events-none" />
         </div>
 
         {/* Content Container */}
         <div className="relative z-10 mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:py-20 text-center">
-          {/* Centered Pill Badge */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 backdrop-blur-md px-4 py-1.5 text-xs font-semibold text-white shadow-xs mb-5"
-          >
-            <FourPointStar size={11} className="text-[#7DD3FC] shrink-0" />
-            <span className="uppercase tracking-wider text-[11px] font-bold">Caregiver &amp; Peer Community</span>
-          </motion.div>
+          <p className="text-sm font-semibold text-[#BCE0F5] mb-3">
+            Caregiver &amp; Peer Community
+          </p>
 
           {/* Centered Large Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-black leading-[1.18] tracking-tight text-white max-w-4xl mx-auto drop-shadow-sm"
+            className="font-heading text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-bold leading-[1.18] text-white max-w-4xl mx-auto"
           >
-            You Are Never Alone On Your Rare Journey.
+            You Are Never Alone on Your Rare Journey
           </motion.h1>
 
           {/* Centered Subtitle */}
@@ -204,31 +194,26 @@ export default function CommunityPage() {
           </motion.p>
 
           {/* Centered Action Button */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="mt-8 flex flex-wrap justify-center gap-3"
-          >
+          <div className="mt-8 flex flex-wrap justify-center gap-3">
             <button
               onClick={() => setSelectedFeature(COMMUNITY_FEATURES[0])}
-              className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3 text-xs sm:text-sm font-bold text-[#112250] shadow-xl hover:bg-[#EDF6FC] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-xl bg-white px-7 py-3 text-sm font-semibold text-[#112250] hover:bg-[#EDF6FC] transition-colors cursor-pointer"
             >
               <Users className="h-4 w-4 text-[#112250]" />
               <span>Join Parent Support Circle</span>
             </button>
-          </motion.div>
+          </div>
         </div>
       </section>
 
       {/* ================= WAYS TO CONNECT ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-4 sm:px-6 lg:px-8">
+      <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8">
         <div className="mb-10 text-center max-w-xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF6FC] border border-[#BCE0F5] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#112250] mb-3 shadow-xs">
-            <span>Community Resources</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-black text-[#112250] font-heading">
-            Ways to Connect & Participate
+          <p className="text-sm font-semibold text-[#3B507D]">
+            Community Resources
+          </p>
+          <h2 className="mt-1 text-3xl sm:text-4xl font-bold text-[#112250] font-heading">
+            Ways to Connect &amp; Participate
           </h2>
         </div>
 
@@ -244,27 +229,25 @@ export default function CommunityPage() {
               <motion.div
                 key={i}
                 variants={fadeUpVariants}
-                whileHover={{ y: -6, scale: 1.01 }}
-                whileTap={{ scale: 0.98 }}
                 onClick={() => setSelectedFeature(feat)}
-                className="group cursor-pointer rounded-2xl border border-[#BCE0F5] bg-white p-6 shadow-xs hover:border-[#112250] hover:shadow-md transition-all flex flex-col justify-between"
+                className="group cursor-pointer rounded-xl border border-[#112250]/12 bg-white p-6 hover:border-[#112250]/40 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#EDF6FC] border border-[#BCE0F5] text-[#112250] mb-4 group-hover:bg-[#D4E8F8] group-hover:border-[#112250]/30 group-hover:scale-105 transition-all shadow-xs">
-                    <IconComp className="h-6 w-6 text-[#112250]" />
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#EDF6FC] text-[#112250] mb-4 group-hover:bg-[#D6EAF5] transition-colors">
+                    <IconComp className="h-5 w-5 text-[#112250]" />
                   </div>
-                  <span className="rounded-full bg-[#EDF6FC] px-3 py-1 text-[10px] font-bold text-[#112250] uppercase tracking-wider border border-[#BCE0F5]">
+                  <p className="text-xs font-semibold text-[#3B507D]">
                     {feat.tag}
-                  </span>
-                  <h3 className="font-heading font-black text-xl text-[#112250] mt-3 group-hover:text-[#243B6B]">
+                  </p>
+                  <h3 className="font-heading font-bold text-xl text-[#112250] mt-1 group-hover:text-[#243B6B]">
                     {feat.title}
                   </h3>
-                  <p className="mt-2 text-xs text-[#243B6B]/80 font-medium leading-relaxed">
+                  <p className="mt-2 text-sm text-[#3B507D] font-normal leading-relaxed">
                     {feat.description}
                   </p>
                 </div>
 
-                <div className="mt-6 pt-3 border-t border-[#EDF6FC] flex items-center justify-between text-xs font-bold text-[#112250]">
+                <div className="mt-6 flex items-center justify-between text-xs font-semibold text-[#112250]">
                   <span>Explore Circle</span>
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </div>
@@ -276,52 +259,51 @@ export default function CommunityPage() {
 
       {/* ================= MEMBER STORIES ================= */}
       <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white p-8 sm:p-12 border border-[#BCE0F5] shadow-xs">
+        <div className="rounded-2xl bg-white p-8 sm:p-12 border border-[#112250]/12">
           <div className="mb-10 text-center max-w-xl mx-auto">
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF6FC] border border-[#BCE0F5] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#112250] mb-3 shadow-xs">
-              <span>Real Experiences</span>
-            </div>
-            <h2 className="font-heading text-3xl font-black text-[#112250]">
-              Family & Caregiver Voices
+            <p className="text-sm font-semibold text-[#3B507D]">
+              Real Experiences
+            </p>
+            <h2 className="mt-1 font-heading text-3xl font-bold text-[#112250]">
+              Family &amp; Caregiver Voices
             </h2>
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
             {MEMBER_STORIES.map((story, i) => (
-              <motion.div
+              <div
                 key={i}
-                whileHover={{ y: -4 }}
-                className="rounded-2xl border border-[#BCE0F5] bg-[#F8FBFE] p-6 flex flex-col justify-between hover:bg-white hover:border-[#112250] hover:shadow-sm transition-all"
+                className="rounded-xl border border-[#112250]/10 bg-[#F7FBFE] p-6 flex flex-col justify-between hover:bg-white hover:border-[#112250]/30 transition-colors"
               >
-                <p className="text-xs text-[#243B6B]/85 font-medium leading-relaxed italic mb-4">
-                  "{story.quote}"
+                <p className="text-sm text-[#112250]/90 font-normal leading-relaxed mb-5">
+                  &ldquo;{story.quote}&rdquo;
                 </p>
 
-                <div className="flex items-center justify-between border-t border-[#EDF6FC] pt-3">
+                <div className="flex items-center justify-between pt-2">
                   <div className="flex items-center gap-3">
                     <img
                       src={story.avatar}
                       alt={story.name}
-                      className="h-10 w-10 rounded-full object-cover border-2 border-white shadow-xs"
+                      className="h-10 w-10 rounded-full object-cover border border-white"
                     />
                     <div>
-                      <h4 className="font-black text-xs text-[#112250]">{story.name}</h4>
-                      <p className="text-[10px] text-[#243B6B]/70 font-bold">{story.condition}</p>
+                      <h4 className="font-bold text-xs text-[#112250]">{story.name}</h4>
+                      <p className="text-xs text-[#3B507D] font-medium">{story.condition}</p>
                     </div>
                   </div>
 
                   <button
                     onClick={() => toggleLike(i)}
-                    className={`flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full border transition-all cursor-pointer ${hasLiked[i]
-                      ? "bg-[#D4183D] text-white border-[#D4183D] shadow-xs animate-pulse"
-                      : "bg-white text-[#243B6B] border-[#BCE0F5] hover:border-[#112250]"
+                    className={`flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-lg border transition-colors cursor-pointer ${hasLiked[i]
+                      ? "bg-[#D4183D] text-white border-[#D4183D]"
+                      : "bg-white text-[#243B6B] border-[#112250]/15 hover:border-[#112250]"
                       }`}
                   >
                     <Heart className="h-3.5 w-3.5 fill-current" />
                     <span>{likes[i]}</span>
                   </button>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>
@@ -329,26 +311,26 @@ export default function CommunityPage() {
 
       {/* ================= RECENT DISCUSSIONS FEED ================= */}
       <section className="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-white p-8 sm:p-10 border border-[#BCE0F5] shadow-xs">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 border-b border-[#EDF6FC] pb-5">
+        <div className="rounded-2xl bg-white p-8 sm:p-10 border border-[#112250]/12">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
             <div>
-              <div className="inline-flex items-center gap-2 rounded-full bg-[#EDF6FC] border border-[#BCE0F5] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#112250] mb-2 shadow-xs">
-                <span>Active Conversations</span>
-              </div>
-              <h3 className="font-heading font-black text-2xl text-[#112250]">
+              <p className="text-sm font-semibold text-[#3B507D]">
+                Active Conversations
+              </p>
+              <h3 className="mt-1 font-heading font-bold text-2xl text-[#112250]">
                 Trending Caregiver Discussions
               </h3>
             </div>
             <button
               onClick={() => setIsCreatingTopic(true)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#112250] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#243B6B] transition-colors shadow-xs cursor-pointer self-start sm:self-auto"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#112250] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#243B6B] transition-colors cursor-pointer self-start sm:self-auto"
             >
               <MessageCircle className="h-4 w-4" />
               <span>Start New Topic</span>
             </button>
           </div>
 
-          <div className="space-y-4">
+          <div className="space-y-3">
             {discussions.map((disc, idx) => (
               <div
                 key={idx}
@@ -362,22 +344,20 @@ export default function CommunityPage() {
                     setSelectedDiscussion(disc);
                   }
                 }}
-                className="flex items-center justify-between gap-4 rounded-2xl bg-[#F8FBFE] p-4 sm:p-5 border border-[#BCE0F5] hover:bg-white hover:border-[#112250] hover:shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#112250] transition-all cursor-pointer"
+                className="flex items-center justify-between gap-4 rounded-xl bg-[#F7FBFE] p-4 sm:p-5 border border-[#112250]/10 hover:bg-white hover:border-[#112250]/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#112250] transition-colors cursor-pointer"
               >
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl bg-[#112250] p-2.5 text-white shrink-0">
+                <div className="flex items-center gap-3.5">
+                  <div className="rounded-lg bg-[#112250] p-2.5 text-white shrink-0">
                     <MessageSquare className="h-4 w-4" />
                   </div>
                   <div>
-                    <span className="rounded-full bg-white px-3 py-0.5 text-[10px] font-bold text-[#112250] uppercase border border-[#BCE0F5]">
-                      {disc.tag}
-                    </span>
-                    <h4 className="font-black text-sm text-[#112250] mt-1.5">{disc.topic}</h4>
-                    <p className="text-xs text-[#243B6B]/70 font-medium">Posted by {disc.author}</p>
+                    <p className="text-xs font-semibold text-[#3B507D]">{disc.tag}</p>
+                    <h4 className="font-bold text-sm sm:text-base text-[#112250] mt-0.5">{disc.topic}</h4>
+                    <p className="text-xs text-[#3B507D] font-normal">Posted by {disc.author}</p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-bold text-[#243B6B] shrink-0">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#243B6B] shrink-0">
                   <MessageCircle className="h-4 w-4" />
                   <span>{disc.replies} replies</span>
                 </div>
@@ -400,7 +380,7 @@ export default function CommunityPage() {
                 setSelectedFeature(null);
                 setJoinedSuccess(false);
               }}
-              className="fixed inset-0 bg-[#112250]/65 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#112250]/65"
             />
 
             <motion.div
@@ -408,54 +388,54 @@ export default function CommunityPage() {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="relative w-full max-w-lg rounded-3xl border border-[#BCE0F5] bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
+              className="relative w-full max-w-lg rounded-2xl border border-[#112250]/15 bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
             >
               <button
                 onClick={() => {
                   setSelectedFeature(null);
                   setJoinedSuccess(false);
                 }}
-                className="absolute top-5 right-5 rounded-full bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#BCE0F5] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 rounded-lg bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#D6EAF5] transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <span className="rounded-full bg-[#EDF6FC] border border-[#BCE0F5] px-3.5 py-1 text-xs font-bold text-[#112250]">
+              <p className="text-xs font-semibold text-[#3B507D]">
                 {selectedFeature.tag}
-              </span>
+              </p>
 
-              <h3 className="font-heading font-black text-2xl text-[#112250] mt-3">
+              <h3 className="font-heading font-bold text-2xl text-[#112250] mt-1">
                 {selectedFeature.title}
               </h3>
 
-              <p className="mt-3 text-sm text-[#243B6B]/80 leading-relaxed font-medium">
+              <p className="mt-3 text-sm text-[#3B507D] leading-relaxed font-normal">
                 {selectedFeature.detail}
               </p>
 
               {joinedSuccess ? (
-                <div className="mt-6 flex items-center gap-3 rounded-2xl bg-emerald-50 p-4 border border-emerald-200 text-emerald-800 text-sm font-bold">
+                <div className="mt-6 flex items-center gap-3 rounded-xl bg-emerald-50 p-4 border border-emerald-200 text-emerald-800 text-sm font-semibold">
                   <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0" />
                   <span>Thank you! Your invitation to join this circle has been sent.</span>
                 </div>
               ) : (
                 <form onSubmit={handleJoinCircle} className="mt-6 space-y-4">
-                  <div className="space-y-2 rounded-2xl bg-[#F8FBFE] p-4 border border-[#BCE0F5]">
-                    <h4 className="text-xs font-black uppercase text-[#112250]">Express Interest to Join</h4>
+                  <div className="space-y-2">
+                    <label className="block text-xs font-semibold text-[#112250]">Express Interest to Join</label>
                     <input
                       type="email"
                       required
                       value={joinEmail}
                       onChange={(e) => setJoinEmail(e.target.value)}
                       placeholder="Enter your email address..."
-                      className="w-full rounded-xl border border-[#BCE0F5] bg-white px-3.5 py-2.5 text-xs text-[#112250] outline-none font-medium focus:border-[#112250]"
+                      className="w-full rounded-xl border border-[#112250]/20 bg-[#F7FBFE] px-3.5 py-2.5 text-sm text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
                     />
                   </div>
 
                   <div className="flex gap-3">
                     <button
                       type="submit"
-                      className="flex-1 rounded-full bg-[#112250] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#243B6B] transition-colors shadow-md cursor-pointer"
+                      className="flex-1 rounded-xl bg-[#112250] px-6 py-3 text-sm font-semibold text-white hover:bg-[#243B6B] transition-colors cursor-pointer"
                     >
                       Join Circle
                     </button>
@@ -477,7 +457,7 @@ export default function CommunityPage() {
               animate="visible"
               exit="hidden"
               onClick={() => setIsCreatingTopic(false)}
-              className="fixed inset-0 bg-[#112250]/65 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#112250]/65"
             />
 
             <motion.div
@@ -485,53 +465,53 @@ export default function CommunityPage() {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="relative w-full max-w-lg rounded-3xl border border-[#BCE0F5] bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
+              className="relative w-full max-w-lg rounded-2xl border border-[#112250]/15 bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
             >
               <button
                 onClick={() => setIsCreatingTopic(false)}
-                className="absolute top-5 right-5 rounded-full bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#BCE0F5] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 rounded-lg bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#D6EAF5] transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <h3 className="font-heading font-black text-2xl text-[#112250]">
+              <h3 className="font-heading font-bold text-2xl text-[#112250]">
                 Start a New Discussion
               </h3>
-              <p className="mt-1 text-xs text-[#243B6B]/80 font-medium">
+              <p className="mt-1 text-sm text-[#3B507D] font-normal">
                 Share questions, tips, or experiences with rare disease caregivers worldwide.
               </p>
 
               <form onSubmit={handleCreateTopic} className="mt-6 space-y-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#112250] mb-1">Topic Title</label>
+                  <label className="block text-xs font-semibold text-[#112250] mb-1">Topic Title</label>
                   <input
                     type="text"
                     required
                     value={newTopicTitle}
                     onChange={(e) => setNewTopicTitle(e.target.value)}
                     placeholder="e.g. Tips for managing daily therapy schedules..."
-                    className="w-full rounded-xl border border-[#BCE0F5] bg-[#F8FBFE] px-3.5 py-2.5 text-xs text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
+                    className="w-full rounded-xl border border-[#112250]/20 bg-[#F7FBFE] px-3.5 py-2.5 text-sm text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
                   />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bold text-[#112250] mb-1">Your Name</label>
+                    <label className="block text-xs font-semibold text-[#112250] mb-1">Your Name</label>
                     <input
                       type="text"
                       value={newTopicAuthor}
                       onChange={(e) => setNewTopicAuthor(e.target.value)}
                       placeholder="e.g. Elena M."
-                      className="w-full rounded-xl border border-[#BCE0F5] bg-[#F8FBFE] px-3.5 py-2.5 text-xs text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
+                      className="w-full rounded-xl border border-[#112250]/20 bg-[#F7FBFE] px-3.5 py-2.5 text-sm text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-[#112250] mb-1">Category Tag</label>
+                    <label className="block text-xs font-semibold text-[#112250] mb-1">Category</label>
                     <select
                       value={newTopicTag}
                       onChange={(e) => setNewTopicTag(e.target.value)}
-                      className="w-full rounded-xl border border-[#BCE0F5] bg-[#F8FBFE] px-3.5 py-2.5 text-xs text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
+                      className="w-full rounded-xl border border-[#112250]/20 bg-[#F7FBFE] px-3.5 py-2.5 text-sm text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
                     >
                       <option value="Caregiver Tips">Caregiver Tips</option>
                       <option value="School & Advocacy">School & Advocacy</option>
@@ -545,13 +525,13 @@ export default function CommunityPage() {
                   <button
                     type="button"
                     onClick={() => setIsCreatingTopic(false)}
-                    className="flex-1 rounded-full border border-[#BCE0F5] bg-white px-4 py-3 text-xs font-bold text-[#243B6B] hover:bg-[#EDF6FC] cursor-pointer"
+                    className="flex-1 rounded-xl border border-[#112250]/20 bg-white px-4 py-3 text-sm font-semibold text-[#243B6B] hover:bg-[#EDF6FC] cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
-                    className="flex-1 rounded-full bg-[#112250] px-4 py-3 text-xs font-bold text-white hover:bg-[#243B6B] transition-colors shadow-md cursor-pointer"
+                    className="flex-1 rounded-xl bg-[#112250] px-4 py-3 text-sm font-semibold text-white hover:bg-[#243B6B] transition-colors cursor-pointer"
                   >
                     Post Topic
                   </button>
@@ -572,7 +552,7 @@ export default function CommunityPage() {
               animate="visible"
               exit="hidden"
               onClick={() => setSelectedDiscussion(null)}
-              className="fixed inset-0 bg-[#112250]/65 backdrop-blur-sm"
+              className="fixed inset-0 bg-[#112250]/65"
             />
 
             <motion.div
@@ -580,33 +560,33 @@ export default function CommunityPage() {
               initial="hidden"
               animate="visible"
               exit="hidden"
-              className="relative w-full max-w-lg rounded-3xl border border-[#BCE0F5] bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
+              className="relative w-full max-w-lg rounded-2xl border border-[#112250]/15 bg-white p-6 sm:p-8 shadow-2xl z-10 my-auto"
             >
               <button
                 onClick={() => setSelectedDiscussion(null)}
-                className="absolute top-5 right-5 rounded-full bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#BCE0F5] transition-colors cursor-pointer"
+                className="absolute top-5 right-5 rounded-lg bg-[#EDF6FC] p-2 text-[#112250] hover:bg-[#D6EAF5] transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 <X className="h-5 w-5" />
               </button>
 
-              <span className="rounded-full bg-[#EDF6FC] border border-[#BCE0F5] px-3.5 py-1 text-xs font-bold text-[#112250]">
+              <p className="text-xs font-semibold text-[#3B507D]">
                 {selectedDiscussion.tag}
-              </span>
-
-              <h3 className="font-heading font-black text-xl text-[#112250] mt-3">
-                {selectedDiscussion.topic}
-              </h3>
-              <p className="text-xs text-[#243B6B]/80 font-medium mt-1">
-                Started by {selectedDiscussion.author} • {selectedDiscussion.replies} community responses
               </p>
 
-              <div className="mt-4 rounded-2xl bg-[#F8FBFE] p-4 border border-[#BCE0F5] text-xs text-[#112250] leading-relaxed">
-                "Our family found that having a clear daily checklist and staying in touch with other parents gave us the confidence to advocate effectively at each clinical visit."
+              <h3 className="font-heading font-bold text-xl text-[#112250] mt-1">
+                {selectedDiscussion.topic}
+              </h3>
+              <p className="text-xs text-[#3B507D] font-medium mt-1">
+                Started by {selectedDiscussion.author} · {selectedDiscussion.replies} community responses
+              </p>
+
+              <div className="mt-4 rounded-xl bg-[#F7FBFE] p-4 border border-[#112250]/10 text-sm text-[#112250] leading-relaxed">
+                &ldquo;Our family found that having a clear daily checklist and staying in touch with other parents gave us the confidence to advocate effectively at each clinical visit.&rdquo;
               </div>
 
               <form onSubmit={handleAddReply} className="mt-6 space-y-3">
-                <label className="block text-xs font-bold text-[#112250]">Share Advice or Reply</label>
+                <label className="block text-xs font-semibold text-[#112250]">Share Advice or Reply</label>
                 <div className="flex gap-2">
                   <input
                     type="text"
@@ -614,11 +594,11 @@ export default function CommunityPage() {
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
                     placeholder="Type your encouraging reply..."
-                    className="flex-1 rounded-xl border border-[#BCE0F5] bg-[#F8FBFE] px-3.5 py-2.5 text-xs text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
+                    className="flex-1 rounded-xl border border-[#112250]/20 bg-[#F7FBFE] px-3.5 py-2.5 text-sm text-[#112250] outline-none font-medium focus:bg-white focus:border-[#112250]"
                   />
                   <button
                     type="submit"
-                    className="rounded-full bg-[#112250] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#243B6B] transition-colors shadow-xs cursor-pointer flex items-center gap-1.5"
+                    className="rounded-xl bg-[#112250] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#243B6B] transition-colors cursor-pointer flex items-center gap-1.5"
                   >
                     <Send className="h-3.5 w-3.5" />
                     <span>Reply</span>

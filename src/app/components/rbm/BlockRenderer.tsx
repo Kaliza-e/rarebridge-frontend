@@ -87,21 +87,17 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
 
   if (isMyth) {
     return (
-      <div className={`rounded-xl border-2 border-[#E7E2CE] bg-[#F5F4F0] p-4 sm:p-6 mb-4 shadow-xs ${className}`}>
-        <div className="rounded-lg bg-white border border-[#E7E2CE] p-3.5 sm:p-4 mb-3 shadow-2xs">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#112250] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase shadow-2xs">
-              <ShieldAlert className="h-3 w-3" /> Myth
-            </span>
-          </div>
-          <p className="text-xs sm:text-sm font-bold text-[#112250]">{group.title.replace(/^myth\s*:\s*/i, '')}</p>
+      <div className={`rounded-xl border border-[#112250]/12 bg-white p-5 sm:p-6 mb-4 space-y-4 ${className}`}>
+        <div>
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#112250] mb-1">
+            <ShieldAlert className="h-3.5 w-3.5" /> Myth
+          </p>
+          <p className="text-sm sm:text-base font-semibold text-[#112250]">{group.title.replace(/^myth\s*:\s*/i, '')}</p>
         </div>
-        <div className="rounded-lg bg-[#F0F5FF] border border-[#BFD5F8] p-3.5 sm:p-4 shadow-2xs">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-[#3B507D] px-2.5 py-0.5 text-[10px] font-bold text-white uppercase shadow-2xs">
-              <CheckCircle className="h-3 w-3" /> Fact
-            </span>
-          </div>
+        <div className="border-l-2 border-[#3B507D] pl-4">
+          <p className="inline-flex items-center gap-1.5 text-xs font-bold text-[#3B507D] mb-1">
+            <CheckCircle className="h-3.5 w-3.5" /> Fact
+          </p>
           <div className="space-y-2">
             {group.blocks.map((child, idx) => (
               <BlockRenderer key={idx} block={child} />
@@ -114,13 +110,13 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
 
   if (isDiagnosticMethod) {
     return (
-      <div className={`rounded-xl border-2 border-[#E7E2CE] bg-white p-5 sm:p-6 mb-4 shadow-sm hover:border-[#112250]/40 transition-all ${className}`}>
+      <div className={`rounded-xl border border-[#112250]/12 bg-white p-5 sm:p-6 mb-4 hover:border-[#112250]/30 transition-colors ${className}`}>
         <div
           onClick={() => setExpanded(!expanded)}
           className="flex items-center justify-between cursor-pointer select-none"
         >
           <div className="flex items-center gap-3">
-            <div className="h-8 w-8 rounded-lg bg-[#F5F4F0] flex items-center justify-center text-[#112250] shrink-0">
+            <div className="h-8 w-8 rounded-lg bg-[#EDF6FC] flex items-center justify-center text-[#112250] shrink-0">
               <Stethoscope className="h-4 w-4 text-[#112250]" />
             </div>
             <h4 className="font-heading text-base sm:text-lg font-bold text-[#112250]">
@@ -129,7 +125,7 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
           </div>
           <button
             type="button"
-            className="p-1 rounded-md text-[#3B507D] hover:bg-[#F5F4F0] transition-colors"
+            className="p-1 rounded-md text-[#3B507D] hover:bg-[#EDF6FC] transition-colors"
             aria-label={expanded ? 'Collapse' : 'Expand'}
           >
             {expanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
@@ -137,7 +133,7 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
         </div>
 
         {expanded && (
-          <div className="mt-4 pt-4 border-t border-[#F5F4F0] space-y-3">
+          <div className="mt-4 pt-3 space-y-3">
             {group.blocks.map((child, idx) => (
               <BlockRenderer key={idx} block={child} />
             ))}
@@ -149,7 +145,7 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
 
   return (
     <div className={`mb-6 last:mb-0 ${className}`}>
-      <h3 className="font-heading text-base sm:text-lg font-bold text-[#112250] mb-3 pb-2 border-b border-[#E7E2CE]">
+      <h3 className="font-heading text-base sm:text-lg font-bold text-[#112250] mb-3">
         {group.title}
       </h3>
       <div className="space-y-3">
@@ -159,11 +155,7 @@ function GroupCard({ group, className = '' }: { group: GroupBlock; className?: s
             /^(?:diets?(?:\s*[\/&]\s*nutrition)?|nutrition(?:al)?(?:\s+guidance)?)$/i.test(child.label.trim());
           return (
             <React.Fragment key={idx}>
-              {isNutrition && idx > 0 && (
-                <div className="py-2" role="separator" aria-orientation="horizontal">
-                  <hr className="border-t border-[#E7E2CE]" />
-                </div>
-              )}
+              {isNutrition && idx > 0 && <div className="pt-2" />}
               <BlockRenderer block={child} />
             </React.Fragment>
           );
@@ -191,7 +183,7 @@ function OrgCard({ record, className = '' }: { record: RecordBlock; className?: 
     websiteField?.body.map(s => s.t).join('').trim();
 
   return (
-    <div className={`rounded-xl border-2 border-[#E7E2CE] bg-white p-5 sm:p-6 mb-4 shadow-sm hover:border-[#112250]/40 transition-all ${className}`}>
+    <div className={`rounded-xl border border-[#112250]/12 bg-white p-5 sm:p-6 mb-4 hover:border-[#112250]/30 transition-colors ${className}`}>
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="space-y-2 flex-1">
           <div className="flex items-center gap-2.5">
@@ -255,7 +247,7 @@ function SpecialistCard({ record, className = '' }: { record: RecordBlock; class
   const nameText = nameField?.body.map(s => s.t).join('').trim() || 'Specialist';
 
   return (
-    <div className={`rounded-xl border-2 border-[#E7E2CE] bg-white p-5 sm:p-6 mb-4 shadow-sm hover:border-[#112250]/40 transition-all ${className}`}>
+    <div className={`rounded-xl border border-[#112250]/12 bg-white p-5 sm:p-6 mb-4 hover:border-[#112250]/30 transition-colors ${className}`}>
       <div className="flex items-start gap-4">
         <SpecialistAvatar name={nameText} size={52} />
         <div className="flex-1 min-w-0 space-y-2">
@@ -291,7 +283,7 @@ function SpecialistCard({ record, className = '' }: { record: RecordBlock; class
           </div>
 
           {contactField && (
-            <div className="pt-1.5 border-t border-[#F5F4F0] text-xs font-medium text-[#112250]">
+            <div className="pt-1.5 text-xs font-medium text-[#112250]">
               <span className="text-[#3B507D]">Contact: </span>
               <SpanRenderer spans={contactField.body} />
             </div>
@@ -333,11 +325,7 @@ export function BlocksRenderer({ blocks, className = '' }: { blocks?: Block[]; c
 
         return (
           <React.Fragment key={idx}>
-            {isNutritionBlock && idx > 0 && (
-              <div className="py-2" role="separator" aria-orientation="horizontal">
-                <hr className="border-t border-[#E7E2CE]" />
-              </div>
-            )}
+            {isNutritionBlock && idx > 0 && <div className="pt-2" />}
             <BlockRenderer block={block} />
           </React.Fragment>
         );

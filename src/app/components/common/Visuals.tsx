@@ -93,16 +93,14 @@ export function ZebraCloudBlob({
 }
 
 /**
- * Subtle refined divider between major sections.
+ * Clean section spacing break.
  */
 export function ZebraStripeDivider({ className = "" }: { className?: string }) {
   return (
     <div
       aria-hidden="true"
-      className={`w-full flex items-center justify-center my-6 sm:my-8 px-4 select-none ${className}`}
-    >
-      <div className="relative w-full max-w-3xl h-[1px] bg-gradient-to-r from-transparent via-[#112250]/15 to-transparent" />
-    </div>
+      className={`w-full py-2 sm:py-4 select-none ${className}`}
+    />
   );
 }
 
@@ -515,16 +513,8 @@ export function ZebraStripeBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden select-none"
     >
-      {/* Gentle ambient pastel glows (soft sunshine & baby blue) */}
-      <div className="absolute -top-16 right-1/4 h-88 w-88 rounded-full bg-[#FFF5D6]/15 blur-[140px]" />
-      <div className="absolute top-[30%] -left-16 h-[26rem] w-[26rem] rounded-full bg-[#DDF0FA]/15 blur-[150px]" />
-      <div className="absolute top-[65%] -right-16 h-88 w-88 rounded-full bg-[#EBF5FE]/15 blur-[140px]" />
-      <div className="absolute bottom-10 left-1/3 h-72 w-72 rounded-full bg-[#FFF0E6]/10 blur-[130px]" />
-
-      {/* Perimeter organic reference wave frame */}
-      <div className="rb-reference-wave pointer-events-none absolute inset-0 z-0 opacity-20" />
-      {/* Characteristic repeating zebra stripe pattern - ultra-subtle texture */}
-      <div className="rb-zebra-stripes pointer-events-none absolute inset-0 z-0 opacity-30" />
+      {/* Subtle RareBridge zebra stripe texture */}
+      <div className="rb-zebra-stripes pointer-events-none absolute inset-0 z-0 opacity-25" />
     </div>
   );
 }
@@ -634,23 +624,19 @@ export function AIAssistant() {
       {/* Floating button */}
       <button
         onClick={() => setOpen(o => !o)}
-        className="ai-assistant-control fixed right-5 bottom-24 md:bottom-8 z-50 flex items-center gap-2 rounded-full bg-[#112250] text-white px-5 py-3 text-sm font-bold shadow-xl hover:bg-[#1C376F] transition-all duration-200 hover:-translate-y-1 group cursor-pointer border border-white/20 min-h-[44px]"
+        className="ai-assistant-control fixed right-5 bottom-24 md:bottom-8 z-50 flex items-center gap-2 rounded-xl bg-[#112250] text-white px-4 py-3 text-sm font-semibold shadow-lg hover:bg-[#1C376F] transition-colors duration-200 cursor-pointer min-h-[44px]"
         aria-label="Open Rare-Ze Assistant"
       >
         <Bot className="w-5 h-5 text-[#BCE0F5]" />
-        <span className="hidden sm:inline font-heading font-black">Rare-Ze</span>
-        <span className="relative flex h-2 w-2">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#48CAE4] opacity-75" />
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#48CAE4]" />
-        </span>
+        <span className="hidden sm:inline font-heading font-bold">Rare-Ze</span>
       </button>
 
       {/* Popup panel */}
       {open && (
-        <div className="fixed right-5 bottom-36 md:bottom-24 z-50 w-[340px] sm:w-[380px] rounded-3xl bg-white border border-[#BCE0F5] shadow-2xl flex flex-col overflow-hidden animate-fade-in">
+        <div className="fixed right-5 bottom-36 md:bottom-24 z-50 w-[340px] sm:w-[380px] rounded-2xl bg-white border border-[#112250]/15 shadow-2xl flex flex-col overflow-hidden animate-fade-in">
           {/* Header */}
           <div className="flex items-center gap-3 bg-[#112250] px-5 py-4">
-            <div className="w-9 h-9 rounded-xl bg-[#1e3a7a] flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 rounded-lg bg-[#1e3a7a] flex items-center justify-center shrink-0">
               <Bot className="w-5 h-5 text-[#BCE0F5]" />
             </div>
             <div className="flex-1">
@@ -663,12 +649,12 @@ export function AIAssistant() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-h-64 scrollbar-none bg-[#EDF6FC]/50">
+          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-3 max-h-64 scrollbar-none bg-[#F7FBFE]">
             {messages.map((m, i) => (
               <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[85%] rounded-2xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed font-medium ${m.role === "user"
-                  ? "bg-[#112250] text-white rounded-br-sm"
-                  : "bg-white text-[#112250] border border-[#BCE0F5] shadow-xs rounded-bl-sm"
+                <div className={`max-w-[85%] rounded-xl px-4 py-2.5 text-xs sm:text-sm leading-relaxed font-medium ${m.role === "user"
+                  ? "bg-[#112250] text-white"
+                  : "bg-white text-[#112250] border border-[#112250]/12"
                   }`}>
                   {m.text}
                 </div>
@@ -678,9 +664,9 @@ export function AIAssistant() {
           </div>
 
           {/* Quick questions */}
-          <div className="px-4 py-2 bg-white border-t border-[#EDF6FC] flex gap-2 overflow-x-auto scrollbar-none">
+          <div className="px-4 py-2 bg-white border-t border-[#112250]/8 flex gap-2 overflow-x-auto scrollbar-none">
             {QUICK.map(q => (
-              <button key={q} type="button" onClick={() => send(q)} className="shrink-0 px-3.5 py-1.5 rounded-full bg-[#EDF6FC] text-[#112250] text-xs font-semibold hover:bg-[#112250] hover:text-white transition-colors whitespace-nowrap border border-[#BCE0F5] cursor-pointer">
+              <button key={q} type="button" onClick={() => send(q)} className="shrink-0 px-3 py-1.5 rounded-lg bg-[#EDF6FC] text-[#112250] text-xs font-semibold hover:bg-[#112250] hover:text-white transition-colors whitespace-nowrap cursor-pointer">
                 {q}
               </button>
             ))}
@@ -688,7 +674,7 @@ export function AIAssistant() {
 
           {/* Input */}
           <div className="px-4 pb-4 pt-2 bg-white">
-            <div className="flex items-center gap-2 bg-[#FAF9F5] rounded-full border border-[#BCE0F5] px-4 py-2 focus-within:border-[#112250] focus-within:bg-white transition-colors">
+            <div className="flex items-center gap-2 bg-[#F7FBFE] rounded-xl border border-[#112250]/15 px-3.5 py-2 focus-within:border-[#112250] focus-within:bg-white transition-colors">
               <input
                 type="text"
                 value={input}
@@ -698,7 +684,7 @@ export function AIAssistant() {
                 aria-label="Ask Rare-Ze a question"
                 className="flex-1 bg-transparent text-xs sm:text-sm text-[#112250] placeholder-[#3B507D]/60 outline-none font-medium"
               />
-              <button type="button" onClick={() => send(input)} aria-label="Send message to Rare-Ze" className="w-7 h-7 rounded-full bg-[#112250] flex items-center justify-center hover:bg-[#1e3a7a] transition-colors shrink-0 cursor-pointer">
+              <button type="button" onClick={() => send(input)} aria-label="Send message to Rare-Ze" className="w-7 h-7 rounded-lg bg-[#112250] flex items-center justify-center hover:bg-[#1e3a7a] transition-colors shrink-0 cursor-pointer">
                 <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}><path strokeLinecap="round" strokeLinejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" /></svg>
               </button>
             </div>
@@ -712,9 +698,6 @@ export function AIAssistant() {
 export function HeroIllustration() {
   return (
     <div className="relative w-full h-full flex items-center justify-center select-none">
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-72 h-72 rounded-full bg-gradient-to-br from-secondary to-taupe-30 blur-3xl" />
-      </div>
       <svg viewBox="0 0 340 260" className="relative w-full max-w-md" fill="none">
         <circle cx="60" cy="40" r="3" fill="var(--switch-background)" opacity="0.5" />
         <circle cx="170" cy="20" r="4" fill="var(--secondary)" opacity="0.7" />
@@ -738,33 +721,22 @@ export function PatientJourney() {
   const [activeStep, setActiveStep] = useState(0);
 
   return (
-    <section className="py-14 md:py-20 bg-gradient-to-b from-white to-taupe-20/50 relative overflow-hidden">
-      {/* Elegant Background Curvy Lines */}
-      <div className="absolute inset-0 pointer-events-none opacity-60 z-0">
-        <svg className="w-full h-full text-accent" preserveAspectRatio="xMidYMid slice" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M-100 600 C 300 400, 600 800, 1000 500 C 1300 300, 1500 600, 1600 500" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.15" fill="none" />
-          <path d="M-100 650 C 400 300, 700 900, 1100 450 C 1400 200, 1500 700, 1600 600" stroke="var(--primary)" strokeWidth="2" strokeOpacity="0.08" fill="none" />
-          <path d="M-100 550 C 200 500, 500 700, 900 600 C 1200 500, 1400 800, 1600 650" stroke="currentColor" strokeWidth="1" strokeOpacity="0.1" fill="none" />
-          <path d="M-100 200 C 300 400, 700 50, 1100 250 C 1300 350, 1500 150, 1600 200" stroke="currentColor" strokeWidth="1" strokeOpacity="0.15" fill="none" />
-          <path d="M-100 150 C 400 100, 800 300, 1200 150 C 1400 50, 1500 250, 1600 150" stroke="var(--primary)" strokeWidth="0.5" strokeOpacity="0.1" fill="none" />
-        </svg>
-      </div>
-
+    <section className="py-14 md:py-20 bg-[#F7FBFE] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-12 md:mb-14">
-          <h2 className="text-xs font-bold text-accent tracking-[0.2em] uppercase mb-3">Diagnostic Journey</h2>
-          <h3 className="text-3xl md:text-4xl font-bold text-primary mb-4 tracking-tight">Understanding the Path</h3>
+          <p className="text-sm font-semibold text-accent mb-2">Diagnostic Journey</p>
+          <h3 className="text-3xl md:text-4xl font-bold text-primary mb-4">Understanding the Path</h3>
           <p className="text-accent text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
             Navigating the complexities of a rare disease can be overwhelming. Here is a guide to what the journey often looks like, step by step.
           </p>
         </div>
 
-        {/* Modern Stepper */}
+        {/* Stepper */}
         <div className="relative max-w-5xl mx-auto mb-14">
           {/* Connecting Line (Desktop) */}
-          <div className="absolute top-8 left-0 w-full h-1 bg-taupe-20 -translate-y-1/2 rounded-full hidden md:block"></div>
+          <div className="absolute top-8 left-0 w-full h-0.5 bg-taupe-20 -translate-y-1/2 hidden md:block"></div>
           <div
-            className="absolute top-8 left-0 h-1 bg-accent -translate-y-1/2 rounded-full hidden md:block transition-all duration-700 ease-in-out"
+            className="absolute top-8 left-0 h-0.5 bg-accent -translate-y-1/2 hidden md:block transition-all duration-700 ease-in-out"
             style={{ width: `${(activeStep / (JOURNEY_STEPS.length - 1)) * 100}%` }}
           ></div>
 
@@ -780,13 +752,13 @@ export function PatientJourney() {
                   onClick={() => setActiveStep(i)}
                   className={`group relative flex flex-col items-center gap-4 transition-all duration-300 w-full md:w-32 focus:outline-none`}
                 >
-                  {/* Icon Circle */}
+                  {/* Icon Box */}
                   <div
-                    className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 z-10 ${isActive
-                      ? 'bg-accent text-white scale-110 shadow-lg ring-4 ring-white'
+                    className={`w-14 h-14 rounded-xl flex items-center justify-center transition-all duration-300 z-10 ${isActive
+                      ? 'bg-accent text-white shadow-md'
                       : isPast
-                        ? 'bg-primary text-white hover:bg-primary-dark ring-4 ring-white'
-                        : 'bg-white text-taupe border-2 border-taupe-40 hover:border-accent hover:text-accent ring-4 ring-white'
+                        ? 'bg-primary text-white hover:bg-primary-dark'
+                        : 'bg-white text-taupe border border-taupe-40 hover:border-accent hover:text-accent'
                       }`}
                   >
                     <Icon className="w-6 h-6" />
@@ -794,7 +766,7 @@ export function PatientJourney() {
 
                   {/* Label */}
                   <div className="text-center w-full">
-                    <span className={`block text-xs font-bold uppercase tracking-wider mb-1 transition-colors ${isActive ? 'text-accent' : isPast ? 'text-primary' : 'text-taupe'}`}>
+                    <span className={`block text-xs font-medium mb-1 transition-colors ${isActive ? 'text-accent' : isPast ? 'text-primary' : 'text-taupe'}`}>
                       Step {i + 1}
                     </span>
                     <span className={`block text-sm font-bold transition-colors ${isActive ? 'text-primary' : 'text-accent'}`}>
@@ -807,24 +779,24 @@ export function PatientJourney() {
           </div>
         </div>
 
-        {/* Modern Detail Card */}
+        {/* Detail Panel */}
         <div className="max-w-3xl mx-auto">
-          <div className="bg-white rounded-xl p-6 md:p-8 border border-[#E5E0D6] transition-all duration-300 hover:border-accent/40">
+          <div className="bg-white rounded-2xl p-6 md:p-8 border border-[#112250]/12">
             <div className="flex flex-col md:flex-row items-center gap-6 md:gap-10">
               <div className="flex-shrink-0">
                 {(() => {
                   const Icon = JOURNEY_STEPS[activeStep].icon as any;
                   return (
-                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-accent-10 flex items-center justify-center transform rotate-1">
+                    <div className="w-20 h-20 md:w-24 md:h-24 rounded-xl bg-accent-10 flex items-center justify-center">
                       <Icon className="w-10 h-10 md:w-12 md:h-12 text-accent" />
                     </div>
                   );
                 })()}
               </div>
               <div className="text-center md:text-left flex-1">
-                <div className="inline-block px-4 py-1.5 bg-secondary/30 text-primary text-xs font-bold tracking-widest uppercase rounded-full mb-4">
-                  Phase {activeStep + 1}
-                </div>
+                <p className="text-xs font-semibold text-accent mb-2">
+                  Phase {activeStep + 1} of {JOURNEY_STEPS.length}
+                </p>
                 <h4 className="text-2xl md:text-3xl font-bold text-primary mb-3 leading-tight">
                   {JOURNEY_STEPS[activeStep].label}
                 </h4>
@@ -840,7 +812,7 @@ export function PatientJourney() {
                 <button
                   key={i}
                   onClick={() => setActiveStep(i)}
-                  className={`h-2 rounded-full transition-all duration-300 ${i === activeStep ? 'w-10 bg-accent' : 'w-2 bg-taupe hover:bg-accent/50'
+                  className={`h-2 rounded-sm transition-all duration-300 ${i === activeStep ? 'w-8 bg-accent' : 'w-2 bg-taupe hover:bg-accent/50'
                     }`}
                   aria-label={`Go to step ${i + 1}`}
                 />
@@ -919,7 +891,7 @@ export function DiseaseCard({
       role="button"
       tabIndex={0}
       aria-label={`View ${disease.name} condition guide and research`}
-      className="group relative flex flex-col justify-between rounded-2xl border border-[#112250]/15 bg-white p-6 shadow-xs hover:border-[#112250] hover:shadow-md transition-all duration-200 cursor-pointer text-left h-full"
+      className="group relative flex flex-col justify-between rounded-xl border border-[#112250]/12 bg-white p-6 hover:border-[#112250]/45 hover:shadow-md transition-all duration-200 cursor-pointer text-left h-full"
       onClick={onClick}
       onKeyDown={(e) => {
         if (e.key === "Enter" || e.key === " ") {
@@ -929,48 +901,47 @@ export function DiseaseCard({
       }}
     >
       <div>
-        {/* Top Meta: Category & Research Status */}
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D6EAF5] px-3 py-1 text-xs font-heading font-bold text-[#112250]">
-            <Dna className="h-3 w-3 text-[#112250]" aria-hidden="true" />
+        {/* Top Meta: Clean inline text instead of pills */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mb-2.5 text-xs font-semibold text-[#3B507D]">
+          <span className="inline-flex items-center gap-1.5 text-[#112250]">
+            <Dna className="h-3.5 w-3.5 text-[#3B507D]" aria-hidden="true" />
             <span>{categoryLabel}</span>
           </span>
           {researchStatus && (
-            <span className="inline-flex items-center rounded-full bg-[#F5F4F0] border border-[#112250]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[#3B507D]">
-              {researchStatus}
-            </span>
+            <>
+              <span aria-hidden="true" className="text-[#3B507D]/40">·</span>
+              <span>{researchStatus}</span>
+            </>
           )}
         </div>
 
-        {/* Matching Term / Alternative Name Badge (When match is not exact official name) */}
+        {/* Matching Term / Alternative Name Note */}
         {matchDetail && matchDetail.field !== "official_name" && (
-          <div className="mb-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#EDF6FC] border border-[#BCE0F5] px-2.5 py-1 text-xs text-[#112250]">
-            <span className="font-heading font-bold text-[10px] uppercase tracking-wider bg-[#112250] text-white px-1.5 py-0.5 rounded-md">
-              {matchDetail.fieldLabel || "Matched"}
-            </span>
-            <span className="font-medium text-xs text-[#1C376F] truncate max-w-[220px]">
+          <p className="mb-2 text-xs text-[#3B507D]">
+            <span className="font-semibold text-[#112250]">
+              {matchDetail.fieldLabel || "Matched"}:
+            </span>{" "}
+            <span className="font-medium text-[#1C376F]">
               &ldquo;{matchDetail.termLabel || matchDetail.matchedText}&rdquo;
             </span>
-          </div>
+          </p>
         )}
 
         {/* Disease Title with Matching Highlights */}
-        <h3 className="font-heading text-lg sm:text-xl font-black text-[#112250] group-hover:text-[#1C376F] transition-colors leading-snug line-clamp-2 mb-2.5">
+        <h3 className="font-heading text-lg sm:text-xl font-bold text-[#112250] group-hover:text-[#1C376F] transition-colors leading-snug line-clamp-2 mb-2">
           {searchQuery ? renderHighlightedText(disease.name, searchQuery) : disease.name}
         </h3>
 
         {/* Short Description */}
-        <p className="font-sans text-xs sm:text-sm text-[#3B507D] font-normal leading-relaxed line-clamp-3 mb-5">
+        <p className="font-sans text-sm text-[#3B507D] font-normal leading-relaxed line-clamp-3 mb-5">
           {searchQuery ? renderHighlightedText(shortDescription, searchQuery) : shortDescription}
         </p>
       </div>
 
       {/* Footer Action */}
-      <div className="pt-4 border-t border-[#112250]/10 flex items-center justify-between text-xs font-heading font-bold text-[#112250] group-hover:text-[#1C376F] transition-colors mt-auto">
+      <div className="pt-2 flex items-center justify-between text-sm font-heading font-semibold text-[#112250] group-hover:text-[#1C376F] transition-colors mt-auto">
         <span>Read Medical Guide</span>
-        <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-[#F5F4F0] group-hover:bg-[#D6EAF5] transition-colors">
-          <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
-        </span>
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
       </div>
     </div>
   );
@@ -1051,7 +1022,7 @@ export function ZebraCursor() {
             opacity: pos.x < 0 ? 0 : 0.95,
           }}
         >
-          <div className="flex items-center justify-center rounded-full bg-white/95 p-1 shadow-md border border-[#3B507D]/40 backdrop-blur-xs">
+          <div className="flex items-center justify-center rounded-full bg-white p-1 shadow-md border border-[#3B507D]/30">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none">
               <ellipse cx="6" cy="4" rx="2" ry="4" fill="#E7E2CE" transform="rotate(-15 6 4)" />
               <ellipse cx="18" cy="4" rx="2" ry="4" fill="#E7E2CE" transform="rotate(15 18 4)" />

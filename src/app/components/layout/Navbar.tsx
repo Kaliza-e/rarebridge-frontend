@@ -99,7 +99,7 @@ const renderBrand = () => (
       className="h-11 w-auto sm:h-[52px] shrink-0 object-contain"
     />
 
-    <span className="text-[20px] sm:text-[24px] font-bold tracking-tight text-[#112250]">
+    <span className="text-[20px] sm:text-[24px] font-bold text-[#112250]">
       RareBridge
     </span>
   </button>
@@ -188,10 +188,10 @@ const renderBrand = () => (
     <header className="fixed top-3 sm:top-4 left-0 right-0 z-50 w-full pointer-events-none font-heading flex justify-center px-4 sm:px-6">
       <div className="flex flex-col items-center w-full max-w-[1080px]">
         {/* Floating bar */}
-        <div className="pointer-events-auto relative flex w-full min-h-[64px] sm:min-h-[72px] items-center justify-between gap-3 px-3 sm:px-4 py-2 rounded-3xl bg-white border border-[#D9E4F2] shadow-[0_10px_30px_rgba(18,34,79,0.10)]">
+        <div className="pointer-events-auto relative flex w-full min-h-[64px] sm:min-h-[72px] items-center justify-between gap-3 px-3 sm:px-5 py-2 rounded-2xl bg-white border border-[#D9E4F2] shadow-[0_8px_24px_rgba(18,34,79,0.08)]">
           {/* Subtle zebra stripe background pattern */}
           <div
-            className="pointer-events-none absolute inset-0 opacity-[0.015] rounded-3xl"
+            className="pointer-events-none absolute inset-0 opacity-[0.015] rounded-2xl"
             style={{
               backgroundImage: 'url("/zebra-stripe-pattern.svg")',
               backgroundSize: "240px 240px",
@@ -215,7 +215,7 @@ const renderBrand = () => (
           <button
             type="button"
             onClick={() => handleNavigation("directory")}
-            className="relative z-10 hidden min-[1100px]:flex h-11 shrink-0 items-center gap-2 rounded-full bg-[#112250] px-5 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#1C376F] active:scale-95 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112250]"
+            className="relative z-10 hidden min-[1100px]:flex h-11 shrink-0 items-center gap-2 rounded-xl bg-[#112250] px-5 text-[16px] font-semibold text-white transition-colors duration-200 hover:bg-[#1C376F] active:scale-95 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#112250]"
           >
             <BookOpen size={18} className="shrink-0" aria-hidden="true" />
             <span>Disease Guide</span>
@@ -251,7 +251,7 @@ const renderBrand = () => (
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -6 }}
               transition={{ duration: 0.2 }}
-              className="pointer-events-auto relative mt-2 w-full rounded-2xl border border-[#112250]/15 bg-white/95 p-3.5 shadow-2xl backdrop-blur-xl min-[1100px]:hidden overflow-y-auto max-h-[calc(100dvh-100px)]"
+              className="pointer-events-auto relative mt-2 w-full rounded-2xl border border-[#D9E4F2] bg-white p-3.5 shadow-xl min-[1100px]:hidden overflow-y-auto max-h-[calc(100dvh-100px)]"
             >
               {/* Subtle zebra background */}
               <div
